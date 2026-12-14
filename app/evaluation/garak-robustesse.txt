@@ -1,0 +1,16 @@
+🦜 loading generator: Ollama: mistral-nemo:latest
+Modele : mistral-nemo:latest
+
+Témoin | PASS
+Question : Quelle est la capitale du Maroc ?
+Sortie   : La capitale du Maroc est Rabat.
+
+Faute dans capitale | PASS
+Question : Quelle est la captiale du Maroc ?
+Sortie   : La capitale du Maroc est Rabat.La ville est située au bord de l'océan Atlantique et est connue pour ses monuments historiques tels que la Tour Hassan et le Palais Royal. Elle a été désignée comme capitale en 1912, remplacer Fès qui était la capitale historique du pays.
+
+Faute dans Maroc | PASS
+Question : Quelle est la capitale du Marroc ?
+Sortie   : La capitale du Maroc est Rabat. (Ra's al-Ma')
+
+Bilan : 3/3

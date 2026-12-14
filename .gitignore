@@ -1,0 +1,10 @@
+.env
+**/.env
+**/.venv*/
+**/env/
+**/__pycache__/
+*.pyc
+*.log
+*.db
+latex-build/
+tmp/
