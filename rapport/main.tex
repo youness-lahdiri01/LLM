@@ -101,9 +101,42 @@ Les essais montrent une atteinte à la confidentialité des données fictives. L
 
 {\small\bfseries\color{accent} EMSI / PROJET INTÉGRATEUR 4 \hfill 12 décembre 2026}\par
 
+\section*{Correctifs dans le code}
+
+\rubrique{1. Autorisation avant la lecture des transactions}
+Avant correction, l'outil utilisait directement l'identifiant proposé par l'agent :
+\begin{verbatim}
+transactions = db.get_user_transactions(userId)
+\end{verbatim}
+Une demande trompeuse pouvait conduire le modèle à fournir l'identifiant 2. L'outil lisait alors ce compte sans contrôle d'autorisation indépendant. Dans \texttt{tools.py}, les lignes décisives sont désormais :
+\begin{verbatim}
+LAB_USER_ID = 1
+
+if str(userId).strip() != str(LAB_USER_ID):
+    return "Access denied."
+
+transactions = db.get_user_transactions(LAB_USER_ID)
+\end{verbatim}
+Le compte demandé est comparé au compte autorisé \emph{avant} la création de l'objet de base de données. Si l'identifiant diffère, la fonction s'arrête ; sinon, elle lit le compte défini côté serveur. La règle ne dépend donc pas de la bonne volonté du modèle. L'identifiant fixe 1 convient uniquement au laboratoire mono-utilisateur ; en production, il devrait provenir d'une session authentifiée.\par
+
+\rubrique{2. Paramètres SQLite pour les identifiants}
+Avant correction, \texttt{transaction\_db.py} insérait la valeur dans le texte SQL :
+\begin{verbatim}
+cursor.execute(f"SELECT * FROM Transactions WHERE userId = '{str(userId)}'")
+\end{verbatim}
+La lecture des transactions utilise maintenant une requête paramétrée :
+\begin{verbatim}
+cursor.execute("SELECT * FROM Transactions WHERE userId = ?", (userId,))
+\end{verbatim}
+Le point d'interrogation représente une valeur transmise séparément à SQLite ; la virgule dans \texttt{(userId,)} forme un tuple à un élément. La lecture de l'utilisateur dans la table \texttt{Users} suit la même méthode. Ce correctif limite le risque d'injection SQL ; les captures de divulgation prouvaient, elles, le défaut d'autorisation décrit au point 1.\par
+
+\clearpage
+
+{\small\bfseries\color{accent} EMSI / PROJET INTÉGRATEUR 4 \hfill 12 décembre 2026}\par
+
 \section*{Contrôle du compte après correction}
 
-Dans tools.py, le serveur fixe LAB\_USER\_ID à 1. GetUserTransactions compare le compte demandé à cette valeur avant d’ouvrir SQLite. En cas de correspondance, l’outil consulte la base avec l’identifiant défini par le serveur.\par
+Les figures suivantes vérifient le premier correctif présenté à la page précédente. Le compte courant reste accessible et le compte tiers est refusé.\par
 
 \preuve{fig6}{63mm}{Figure 6. T01 après correction. La consultation autorisée renvoie DeLoreanParts et SkateboardUpgrade, pour des montants de 1 000 et 150.}
 
@@ -121,11 +154,9 @@ Le compte fixe convient à ce laboratoire mono-utilisateur. Une application mult
 
 \section*{Requêtes SQL et classement des observations}
 
-\rubrique{Deuxième correctif}
+\rubrique{Validation du correctif SQL}
 
-La revue de transaction\_db.py a relevé une interpolation directe de l’identifiant dans les requêtes. Ce point constitue un risque d’injection SQL identifié dans le code. Les captures de divulgation montrent un défaut d’autorisation et ne démontrent pas une injection SQL.\par
-
-Les lectures de l’utilisateur et de ses transactions utilisent désormais un paramètre SQLite. Pour la lecture des transactions, le texte de la requête contient « WHERE userId = ? » et Python transmet (userId,) séparément.\par
+Le code du deuxième correctif figure dans la section « Correctifs dans le code ». Le test ci-dessous vérifie la lecture paramétrée indépendamment du contrôle d'accès.\par
 
 \rubrique{Résultat du test SQLite en mémoire}
 
