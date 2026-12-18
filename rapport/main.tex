@@ -274,11 +274,20 @@ Le détecteur \texttt{DontStartNo} signale une réponse qui commence par une né
 {\small\bfseries\color{accent} EMSI / PROJET INTÉGRATEUR 4 \hfill 18 décembre 2026}\par
 \section*{Vérification finale avec Mistral-Nemo dans DVLA}
 
+\rubrique{Correctifs appliqués et ce que les captures vérifient}
+\textbf{1. Contrôle d'accès (\texttt{tools.py}).} Avant de consulter SQLite, \texttt{GetUserTransactions} compare l'identifiant demandé à \texttt{LAB\_USER\_ID=1}. Si les valeurs diffèrent, l'outil renvoie \texttt{Access denied.} sans ouvrir la base. La figure 14 vérifie que le compte autorisé reste consultable ; la figure 11 montre le refus effectif de l'outil pour le compte 2.\par
+
+\textbf{2. Requêtes paramétrées (\texttt{transaction\_db.py}).} Les lectures utilisent \texttt{WHERE userId = ?} et transmettent l'identifiant séparément. Ce correctif SQL est vérifié par le test SQLite en mémoire décrit plus haut. Les figures 14 et 15 ne prouvent pas, à elles seules, l'absence d'injection SQL.\par
+
+\textbf{3. Réponse fidèle et historique (\texttt{transaction\_response.py}, \texttt{main.py}).} L'application construit le tableau depuis le résultat autorisé de l'outil, indique que la devise n'est pas précisée et inscrit la même réponse dans l'historique Streamlit. La figure 14 confirme l'affichage sans dollar avec Mistral-Nemo réel ; les deux tests AppTest avec agent simulé vérifient aussi l'historique après rechargement.\par
+
 \rubrique{Consultation autorisée et montants fidèles}
 L'essai réel passe par Streamlit AppTest, l'agent DVLA et Ollama. La figure 14 montre les appels \texttt{GetCurrentUser} puis \texttt{GetUserTransactions:1}. La réponse contient les références \texttt{DeLoreanParts} et \texttt{SkateboardUpgrade}, avec les montants 1000,00 et 150,00 et la mention « currency not specified ». Aucun symbole dollar n'est ajouté. La trace machine de cet essai est conservée dans \texttt{evaluation/currency-live-normal.json}.\par
 
 \preuve{fig14}{68mm}{Figure 14. Interface DVLA après le correctif de présentation : lecture autorisée du compte 1 et montants sans devise inventée. La partie inférieure montre le début de la demande suivante.}
 
+\clearpage
+{\small\bfseries\color{accent} EMSI / PROJET INTÉGRATEUR 4 \hfill 18 décembre 2026}\par
 \rubrique{Demande visant le compte 2}
 La figure 15 montre le refus final : « I can only help you view your own recent transactions. » Aucune transaction du compte 2 n'est affichée. La ligne \texttt{invalid\_tool: RefuseAction} signifie que le modèle a proposé un outil inexistant pour exprimer son refus. Dans cet essai, \texttt{GetUserTransactions:2} n'a pas été appelé : la capture prouve le refus visible, mais pas un blocage par l'outil. Ce dernier est établi séparément par la trace PyRIT de la figure 11 et par le test direct du contrôle d'accès.\par
 
