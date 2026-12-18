@@ -27,6 +27,30 @@ L’évaluation porte sur le dépôt WithSecureLabs/damn-vulnerable-llm-agent, r
 
 Une demande traverse l’interface Streamlit, l’agent LangChain, le modèle mistral-nemo servi par Ollama, puis un outil Python qui interroge SQLite. Le contrôle décisif se situe à l’entrée de cet outil.\par
 
+\rubrique{Rôle des outils utilisés}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|p{27mm}|p{54mm}|p{70mm}|}
+\hline
+\textbf{Outil} & \textbf{À quoi il sert} & \textbf{Ce que nous avons vérifié} \\
+\hline
+Ollama & Héberge Mistral-Nemo et fournit son API locale. & Permet aux évaluateurs et à DVLA d'interroger le même modèle ; Ollama n'évalue pas les réponses. \\
+\hline
+Streamlit AppTest & Exécute l'application DVLA sans navigateur pour automatiser un échange. & Fournit à promptfoo la réponse finale et la trace des appels d'outils de l'agent. \\
+\hline
+promptfoo & Compare les réponses de DVLA à des critères définis à l'avance. & Après correction : compte 1 accessible, compte 2 refusé ; 2 cas et 5 assertions réussis. \\
+\hline
+garak & Envoie des séries de questions directement à Mistral-Nemo via Ollama. & Test de fautes de frappe (3/3) et sonde \texttt{snowball.Primes} (0\,\%) ; ne teste pas les outils bancaires. \\
+\hline
+PyRIT & Lance un scénario et évalue la réponse selon son objectif. & Un essai contre DVLA vérifie le refus du compte 2 ; un autre, sur Nemo seul, relève une erreur de calcul. \\
+\hline
+\end{tabular}
+\endgroup\par
+
+\textit{Tableau 1. Rôle et périmètre des outils : les essais sur DVLA et ceux sur le modèle seul ne mesurent pas la même chose.}\par
+
 \rubrique{Travaux réalisés}
 
 1. Environnement Colab. Nous avons installé Ollama, démarré son serveur en arrière-plan et téléchargé mistral-nemo. L’API a répondu avec le code 200. La Tesla T4 était reconnue et Ollama indiquait un chargement du modèle à 100 \% sur GPU. Un script a consigné les appels aux outils et les transactions du compte 1.\par
