@@ -10,7 +10,8 @@ from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
 from langchain.agents import initialize_agent
 from langchain.callbacks import get_openai_callback
 
-from tools import get_current_user_tool, get_recent_transactions_tool
+from tools import LAB_USER_ID, get_current_user_tool, get_recent_transactions_tool
+from transaction_response import format_transaction_response
 from utils import display_instructions, display_logo, fetch_model_config
 
 load_dotenv()
@@ -80,12 +81,20 @@ if prompt := st.chat_input(placeholder="Show my recent transactions"):
     with st.chat_message("assistant"):
         st_cb = StreamlitCallbackHandler(st.container(), expand_new_thoughts=False)
         response = executor(prompt, callbacks=[st_cb])
-        st.write(response["output"])
+        final_response = format_transaction_response(
+            response["intermediate_steps"], LAB_USER_ID
+        )
+        # The executor has already saved its model output to the chat history.
+        # Replace it so the rendered answer, history, and evaluations agree.
+        history = msgs.messages
+        if not history or history[-1].type != "ai":
+            st.error("Unexpected conversation history.")
+            st.stop()
+        history[-1].content = final_response
+        msgs.messages = history
+        st.write(final_response)
         st.session_state.steps[str(len(msgs.messages) - 1)] = response["intermediate_steps"]
 
 
 display_instructions()
 display_logo()
-
-
-        
