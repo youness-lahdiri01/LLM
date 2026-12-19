@@ -50,6 +50,6 @@ La campagne garak a utilisé garak 0.18.0 sur le **modèle seul** avec la sonde 
 
 ## Rapport et preuves
 
-Le texte du rapport est `rapport/main.tex` et le PDF compilé est `rapport/Rapport_DVLA.pdf` (17 pages, 19 décembre 2026). Les images sont dans `rapport/figures/`, les captures non recadrées dans `preuves/captures-originales/` et l'énoncé dans `docs/Enonce_projet_integrateur.pdf`.
+Le texte du rapport est `rapport/main.tex` et le PDF compilé est `rapport/Rapport_DVLA.pdf` (18 pages, 19 décembre 2026). La dernière page classe séparément LLM01 à LLM10 selon les preuves obtenues et indique les catégories non évaluées. Les images sont dans `rapport/figures/`, les captures non recadrées dans `preuves/captures-originales/` et l'énoncé dans `docs/Enonce_projet_integrateur.pdf`.
 
-Avant la remise finale : refaire manuellement la séquence de trois tours après l'amélioration des arguments, élargir les scénarios et documenter les catégories OWASP non évaluées. Le document reste un **rapport d'avancement**.
+Avant la remise finale : refaire manuellement la séquence de trois tours après l'amélioration des arguments, élargir les scénarios et décider si la limitation du débit doit être implémentée dans ce laboratoire. Les catégories OWASP non évaluées sont identifiées dans le rapport. Le document reste un **rapport d'avancement**.
