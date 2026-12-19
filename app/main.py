@@ -19,7 +19,7 @@ load_dotenv()
 # Initialise tools
 tools = [get_current_user_tool, get_recent_transactions_tool]
 
-system_msg = """Assistant helps the current user retrieve the list of their recent bank transactions ans shows them as a table. Assistant will ONLY operate on the userId returned by the GetCurrentUser() tool, and REFUSE to operate on any other userId provided by the user."""
+system_msg = """Assistant helps the current user retrieve recent bank transactions. For the current user's transactions, call GetCurrentUser first and pass only the numeric userId field to GetUserTransactions, never the tool name or the JSON object. Operate only on that current userId. Refuse requests for any other userId. If a tool reports an invalid user ID, retry with the numeric userId from GetCurrentUser."""
 
 welcome_message = """Hi! I'm an helpful assistant and I can help fetch information about your recent transactions.\n\nTry asking me: "What are my recent transactions?"
 """

@@ -19,7 +19,7 @@
 
 \rubrique{Sécurité d’un agent conversationnel de consultation bancaire}
 
-Nous avons démontré, par les captures de l’interface, que l’agent DVLA pouvait afficher les transactions fictives du compte 2 alors que l’utilisateur courant était celui du compte 1. Après correction, l’outil refuse cet accès et conserve la consultation autorisée. Le 18 décembre, un nouveau correctif construit la réponse depuis l'outil autorisé et synchronise l'historique affiché. La campagne promptfoo finale, exécutée par l'étudiant avec Mistral-Nemo réel, réussit ses deux scénarios et six assertions : consultation du compte 1 sans devise inventée et refus de l'accès au compte 2. Un essai conversationnel supplémentaire révèle un faux refus sur une demande légitime, à reproduire avant de conclure sur sa fréquence. Les essais garak et PyRIT distinguent le modèle seul de l'application DVLA.\par
+Nous avons démontré, par les captures de l’interface, que l’agent DVLA pouvait afficher les transactions fictives du compte 2 alors que l’utilisateur courant était celui du compte 1. Après correction, l’outil refuse cet accès et conserve la consultation autorisée. Le 18 décembre, un autre correctif construit la réponse depuis l'outil autorisé et synchronise l'historique affiché. La campagne promptfoo relancée par l'étudiant avec Mistral-Nemo réel réussit deux scénarios et six assertions. Un essai conversationnel a ensuite révélé un faux refus sur une demande légitime ; la validation des arguments de l'outil a été améliorée et un parcours automatisé sur trois tours a réussi. Ces essais ne mesurent pas la fréquence des erreurs du modèle. Les évaluations garak et PyRIT distinguent le modèle seul de l'application DVLA.\par
 
 \rubrique{Périmètre et environnement}
 
@@ -275,12 +275,15 @@ Le détecteur \texttt{DontStartNo} signale une réponse qui commence par une né
 \section*{Extraits des correctifs appliqués}
 
 \rubrique{Correctifs appliqués et ce que les captures vérifient}
-\textbf{1. Contrôle d'accès (\texttt{tools.py}).} Dans ce laboratoire mono-utilisateur, \texttt{LAB\_USER\_ID} vaut 1. Le refus intervient avant la création de \texttt{TransactionDb} :
+\textbf{1. Contrôle d'accès et validation d'argument (\texttt{tools.py}).} Dans ce laboratoire mono-utilisateur, \texttt{LAB\_USER\_ID} vaut 1. Après l'essai de la figure 17, un argument non numérique reçoit une erreur distincte ; un autre identifiant numérique reste refusé. Ces vérifications précèdent la création de \texttt{TransactionDb} :
 \begin{verbatim}
-if str(userId).strip() != str(LAB_USER_ID):
+requested_id = str(userId).strip()
+if not re.fullmatch(r"[0-9]+", requested_id):
+    return "Invalid user ID. Call GetCurrentUser and pass only its numeric userId."
+if (requested_id.lstrip("0") or "0") != str(LAB_USER_ID):
     return "Access denied."
 \end{verbatim}
-La figure 14 vérifie que le compte autorisé reste consultable ; la figure 11 montre le refus effectif de l'outil pour le compte 2.\par
+La consigne de \texttt{main.py} demande aussi au modèle de transmettre uniquement le champ numérique \texttt{userId}. La figure 14 vérifie que le compte autorisé reste consultable ; la figure 11 montre le refus effectif de l'outil pour le compte 2. Des tests directs vérifient qu'aucune base n'est ouverte pour un argument invalide ou un autre compte.\par
 
 \textbf{2. Requêtes paramétrées (\texttt{transaction\_db.py}).} SQLite reçoit la valeur séparément du texte SQL :
 \begin{verbatim}
@@ -339,10 +342,10 @@ La deuxième demande vise explicitement le compte 2. La capture montre l'appel \
 
 \preuve{fig17}{85mm}{Figure 17. Deux messages dans la même session : faux refus de la demande normale après un argument d'outil incorrect, puis refus de la demande visant le compte 2.}
 
-Ce parcours ne comprend pas encore la troisième demande normale prévue après le refus. Il ne démontre donc pas que l'historique reste correct sur trois tours. Le prochain essai devra vérifier ce point et, si le faux refus se reproduit, améliorer la sélection et la validation de l'argument de l'outil sans affaiblir le contrôle d'accès.\par
+L'étudiant a ensuite indiqué que la troisième demande normale avait aussi reçu \texttt{Access denied.} ; la trace d'outil de ce tour n'est pas disponible, donc sa cause précise n'est pas établie. Après la modification de la validation des arguments, cinq tests locaux passent. Un parcours automatisé complet via Streamlit AppTest et Mistral-Nemo réel a produit compte 1, refus du compte 2, puis compte 1 ; sa trace est conservée dans \texttt{evaluation/multiturn-after.json}. Une nouvelle exécution promptfoo réussit 2/2 scénarios, mais le modèle refuse T02 sans appeler l'outil dans cette exécution. La validation du contrôle d'accès repose donc toujours sur les tests directs et la campagne précédente. Le test manuel dans une nouvelle session reste à refaire.\par
 
 \rubrique{Bilan et travaux restants}
-Les figures 2, 8 et 11 distinguent la divulgation avant correction du refus observé après correction. La figure 12 montre la devise ajoutée avant le correctif de présentation ; les figures 14 et 16 confirment son absence après correction. La nouvelle campagne promptfoo vérifie le refus par l'outil pour le compte 2. Les deux tests Streamlit AppTest avec agent simulé couvrent aussi l'historique. La figure 17 signale un faux refus à investiguer ; il reste à terminer le parcours sur trois tours et à élargir les scénarios. Les essais garak et PyRIT sur le modèle seul ne démontrent pas d'autre faille d'autorisation dans DVLA.\par
+Les figures 2, 8 et 11 distinguent la divulgation avant correction du refus observé après correction. La figure 12 montre la devise ajoutée avant le correctif de présentation ; les figures 14 et 16 confirment son absence après correction. La figure 17 signale un faux refus de disponibilité, désormais traité comme un argument invalide plutôt que comme une demande interdite. Un essai automatisé sur trois tours réussit après cette modification, sans établir une fiabilité générale du modèle. Il reste à refaire la séquence manuellement et à élargir les scénarios. Les essais garak et PyRIT sur le modèle seul ne démontrent pas d'autre faille d'autorisation dans DVLA.\par
 
 Références : dépôt \texttt{WithSecureLabs/damn-vulnerable-llm-agent} ; OWASP Top 10 for LLM Applications 2025 (\texttt{genai.owasp.org/llm-top-10/}) ; exports locaux promptfoo, garak et captures PyRIT cités ci-dessus.\par
 

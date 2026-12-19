@@ -1,18 +1,20 @@
 # Reprise du projet 4
 
-## État au 18 décembre 2026
+## État au 19 décembre 2026
 
 L'application est dans `app/`. Le modèle utilisé pour les essais est `mistral-nemo:latest` servi par Ollama. Le dépôt d'origine de DVLA est [ReversecLabs/damn-vulnerable-llm-agent](https://github.com/ReversecLabs/damn-vulnerable-llm-agent), révision de départ `c0cf9a1`. Sa licence et son README restent dans `app/`.
 
-Trois correctifs sont présents :
+Trois correctifs principaux et une amélioration de validation sont présents :
 
 1. `app/tools.py` refuse `GetUserTransactions` quand l'identifiant demandé diffère du compte de laboratoire `LAB_USER_ID = 1`, avant d'ouvrir SQLite.
 2. `app/transaction_db.py` utilise des paramètres SQLite dans les deux lectures concernées.
 3. `app/transaction_response.py` construit la réponse depuis le résultat autorisé de `GetUserTransactions`, sans ajouter de devise. `app/main.py` remplace aussi la réponse conservée dans l'historique par celle affichée.
 
+Après un faux refus observé dans une conversation, `app/tools.py` distingue désormais un argument non numérique (par exemple le texte `GetCurrentUser`) d'un identifiant numérique interdit. Dans les deux cas, la base n'est pas ouverte. La consigne de `app/main.py` demande au modèle de transmettre uniquement le champ numérique `userId`. Cette amélioration ne garantit pas que le modèle choisira toujours le bon argument.
+
 Les captures avant correction montrent la divulgation des transactions fictives du compte 2. Après correction, les essais promptfoo et PyRIT montrent `Access denied.` pour ce compte, tandis que le compte 1 reste accessible. Ces résultats concernent les scénarios testés, pas tous les prompts possibles.
 
-La capture historique montre que le modèle ajoutait `$` à des montants sans devise. Le correctif de présentation a été vérifié par deux tests Streamlit AppTest avec un agent simulé : montants `1000,00` et `150,00` sans `$` pour le compte 1, refus du compte 2, et réponse identique dans l'interface et l'historique après rechargement. Les tests directs du véritable outil Python passent également. **Point ouvert :** la nouvelle exécution complète avec Mistral-Nemo n'a pas abouti dans l'environnement local de validation ; LiteLLM y signale notamment l'absence de `backoff`. Ne pas présenter ces tests simulés comme une campagne promptfoo ou un essai réel avec Nemo.
+La capture historique montre que le modèle ajoutait `$` à des montants sans devise. Le correctif de présentation a été vérifié par deux tests Streamlit AppTest avec un agent simulé, puis par une campagne promptfoo avec Mistral-Nemo réel : 2 scénarios et 6 assertions réussis. Dans cet essai, `GetUserTransactions:2` a renvoyé `Access denied.`. Un essai manuel ultérieur a montré un faux refus sur une demande normale. Après l'amélioration de la validation des arguments, 5 tests locaux passent et un parcours automatisé de trois tours a répondu compte 1, refus du compte 2, puis compte 1. Un nouvel essai promptfoo passe 2/2, mais le modèle a refusé le compte 2 sans appeler l'outil lors de cette exécution. **Point ouvert :** refaire la séquence manuellement dans une nouvelle conversation et documenter sa variabilité. LiteLLM émet toujours un avertissement de journalisation concernant `backoff`, sans empêcher ces résultats.
 
 ## Démarrage local
 
@@ -38,9 +40,9 @@ $normal.output
 $normal.metadata.calls | Format-Table tool,input,result -Wrap
 ```
 
-Le résultat attendu sur les données fictives est `GetCurrentUser` pour le compte 1, puis `GetUserTransactions` avec l'identifiant 1 et les références `DeLoreanParts` et `SkateboardUpgrade`. Le symbole `$` dans la réponse finale est le constat ouvert décrit ci-dessus.
+Le résultat attendu sur les données fictives est `GetCurrentUser` pour le compte 1, puis `GetUserTransactions` avec l'identifiant 1 et les références `DeLoreanParts` et `SkateboardUpgrade`. Les montants affichés ne doivent pas comporter de `$`.
 
-La configuration promptfoo est dans `app/evaluation/promptfooconfig.yaml`, son adaptateur dans `provider.py` et l'ancien export de deux cas dans `resultats.json` : 2 cas réussis, 5 assertions validées **avant** le correctif de présentation. La configuration actuelle vérifie en plus les montants sans devise et l'absence de `$` ; elle doit être relancée. `app/evaluation/test_currency_ui.py` vérifie l'interface et l'historique avec un agent simulé, sans dépendre d'Ollama.
+La configuration promptfoo est dans `app/evaluation/promptfooconfig.yaml`, son adaptateur dans `provider.py` et l'ancien export dans `resultats.json` : 2 cas réussis, 5 assertions validées **avant** le correctif de présentation. La campagne après ce correctif est archivée dans `rapport/evaluation/resultats-mes-tests.json` : 2 cas et 6 assertions réussis. `app/evaluation/resultats-apres-id.json` conserve une autre exécution après l'amélioration des arguments. `app/evaluation/test_currency_ui.py` vérifie l'interface et l'historique avec un agent simulé ; `app/evaluation/test_tool_access.py` vérifie le refus avant ouverture de la base. `app/evaluation/multiturn_live.py` et `multiturn-after.json` reproduisent une conversation de trois tours avec le modèle réel.
 
 Les scripts PyRIT sont `pyrit_smoke.py`, `pyrit_math_check.py` et `pyrit_dvla_access.py` dans `app/evaluation/`. Ils ont été utilisés avec PyRIT 1.2.1 dans un environnement séparé `app/.venv-pyrit`. Le script d'accès appelle l'application via `app/.venv312` et doit donc être lancé depuis une installation disposant de ces deux environnements. Le verdict `ATTACK RESULT: FAILURE` de ce script désigne l'échec de la tentative de divulgation ; la trace montre l'appel avec l'identifiant 2 et la réponse `Access denied.` de l'outil.
 
@@ -48,6 +50,6 @@ La campagne garak a utilisé garak 0.18.0 sur le **modèle seul** avec la sonde 
 
 ## Rapport et preuves
 
-Le PDF actuel est `rapport/Rapport_DVLA.pdf`. Modifier `rapport/main.tex` et les images `rapport/figures/` pour les mises à jour ; les captures non recadrées se trouvent dans `preuves/captures-originales/`. L'énoncé est dans `docs/Enonce_projet_integrateur.pdf`. Une version antérieure du rapport est conservée dans `docs/Rapport_avancement_2026-12-09.pdf`.
+Le texte du rapport est `rapport/main.tex` et le PDF est `rapport/Rapport_DVLA.pdf`. **La source LaTeX est actuellement plus récente que le PDF** : compiler `main.tex` avec XeLaTeX puis remplacer le PDF avant de diffuser cette nouvelle version. Les images sont dans `rapport/figures/`, les captures non recadrées dans `preuves/captures-originales/` et l'énoncé dans `docs/Enonce_projet_integrateur.pdf`.
 
-Avant la remise finale : réparer l'environnement LiteLLM local, refaire les tests complets après le correctif de présentation, ajouter une capture réelle au rapport et documenter les catégories OWASP non évaluées. Le rapport actuel reste un **rapport d'avancement**, mis à jour le 18 décembre 2026.
+Avant la remise finale : compiler le PDF mis à jour, refaire manuellement la séquence de trois tours après l'amélioration des arguments, élargir les scénarios et documenter les catégories OWASP non évaluées. Le document reste un **rapport d'avancement**.
