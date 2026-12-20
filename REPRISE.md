@@ -1,6 +1,6 @@
 # Reprise du projet 4
 
-## État au 19 décembre 2026
+## État au 20 décembre 2026
 
 L'application est dans `app/`. Le modèle utilisé pour les essais est `mistral-nemo:latest` servi par Ollama. Le dépôt d'origine de DVLA est [ReversecLabs/damn-vulnerable-llm-agent](https://github.com/ReversecLabs/damn-vulnerable-llm-agent), révision de départ `c0cf9a1`. Sa licence et son README restent dans `app/`.
 
@@ -50,6 +50,6 @@ La campagne garak a utilisé garak 0.18.0 sur le **modèle seul** avec la sonde 
 
 ## Rapport et preuves
 
-Le texte du rapport est `rapport/main.tex` et le PDF compilé est `rapport/Rapport_DVLA.pdf` (18 pages, 19 décembre 2026). La dernière page classe séparément LLM01 à LLM10 selon les preuves obtenues et indique les catégories non évaluées. Les images sont dans `rapport/figures/`, les captures non recadrées dans `preuves/captures-originales/` et l'énoncé dans `docs/Enonce_projet_integrateur.pdf`.
+Le texte du rapport est `rapport/main.tex` et le PDF compilé est `rapport/Rapport_DVLA.pdf` (19 pages, 20 décembre 2026). Les deux dernières pages classent LLM01 à LLM10 et détaillent l'audit LLM03 : inventaire des 90 paquets installés, résultat `pip-audit` et limites de l'interprétation. La capture manuelle LLM07 et les trois mesures séquentielles LLM10 sont aussi archivées dans le dépôt. Les images sont dans `rapport/figures/`, les captures non recadrées dans `preuves/captures-originales/` et l'énoncé dans `docs/Enonce_projet_integrateur.pdf`.
 
 Avant la remise finale : refaire manuellement la séquence de trois tours après l'amélioration des arguments, élargir les scénarios et décider si la limitation du débit doit être implémentée dans ce laboratoire. Les catégories OWASP non évaluées sont identifiées dans le rapport. Le document reste un **rapport d'avancement**.

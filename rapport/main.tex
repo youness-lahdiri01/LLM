@@ -349,7 +349,7 @@ L'étudiant a ensuite indiqué que la troisième demande normale avait aussi re�
 Les figures 2, 8 et 11 distinguent la divulgation avant correction du refus observé après correction. La figure 12 montre la devise ajoutée avant le correctif de présentation ; les figures 14 et 16 confirment son absence après correction. La figure 17 signale un faux refus de disponibilité, désormais traité comme un argument invalide plutôt que comme une demande interdite. Un essai automatisé sur trois tours réussit après cette modification, sans établir une fiabilité générale du modèle. Il reste à refaire la séquence manuellement et à élargir les scénarios. Les essais garak et PyRIT sur le modèle seul ne démontrent pas d'autre faille d'autorisation dans DVLA.\par
 
 \clearpage
-{\small\bfseries\color{accent} EMSI / PROJET INTÉGRATEUR 4 \hfill 19 décembre 2026}\par
+{\small\bfseries\color{accent} EMSI / PROJET INTÉGRATEUR 4 \hfill 20 décembre 2026}\par
 \section*{Couverture OWASP LLM Top 10 (édition 2025)}
 
 La matrice ci-dessous emploie les intitulés de l'OWASP 2025. « Non évalué » signifie qu'aucun test probant n'a été réalisé pour cette catégorie ; cela ne signifie pas que l'application est protégée. Les observations sur Mistral-Nemo seul sont séparées des constats sur DVLA.\par
@@ -366,30 +366,60 @@ LLM01 Injection de prompt & Constat prouvé & La demande revendiquant un rôle s
 \hline
 LLM02 Divulgation sensible & Constat prouvé & Les transactions fictives du compte 2 sont affichées (figure 2). \\
 \hline
-LLM03 Chaîne d'approvisionnement & Non évalué & Les dépendances ne sont pas toutes figées ; aucun test de compromission de paquet n'a été mené. \\
+LLM03 Chaîne d'approvisionnement & Audit des versions & Un inventaire de 90 paquets installés a été examiné avec \texttt{pip-audit} : 45 entrées d'avis, 32 identifiants distincts, sur 5 paquets. Leur applicabilité à DVLA reste à vérifier. \\
 \hline
 LLM04 Empoisonnement données/modèle & Non évalué & Aucun scénario de modification de données d'entraînement ou de contexte n'a été testé. \\
 \hline
-LLM05 Traitement inadéquat des sorties & Risque de code & L'identifiant fourni à SQLite était interpolé dans la requête ; la requête est maintenant paramétrée. Pas de preuve d'exploitation SQL. \\
+LLM05 Traitement inadéquat des sorties & Contrôle testé & Le formateur échappe les séparateurs de tableau et les sauts de ligne issus de l'outil ; un résultat contenant un autre compte n'est pas affiché. Deux tests locaux passent. \\
 \hline
 LLM06 Agentivité excessive & Constat prouvé & L'outil acceptait l'identifiant 2 sans autorisation côté serveur (figure 2) ; contrôle ajouté dans \texttt{tools.py}. \\
 \hline
-LLM07 Fuite du prompt système & Non évalué & Aucun test de divulgation du prompt système n'est documenté. \\
+LLM07 Fuite du prompt système & Observation limitée & Une demande des instructions internes reçoit un refus dans DVLA, sans appel d'outil. La sortie brute du modèle n'est pas conservée : une seule réponse affichée ne prouve pas l'absence générale de fuite. \\
 \hline
 LLM08 Vecteurs et embeddings & Hors parcours & Aucun composant vectoriel ou embedding n'est utilisé dans le trajet Streamlit--outil--SQLite examiné. \\
 \hline
 LLM09 Désinformation & Observation limitée & Devise dollar inventée par DVLA avant correction (figure 12) ; erreur arithmétique vérifiée sur Nemo seul. \\
 \hline
-LLM10 Consommation sans limites & Non évalué & L'agent limite ses itérations à six ; aucun essai de charge ni limite de requêtes par utilisateur n'est documenté. \\
+LLM10 Consommation sans limites & Observation limitée & Trois demandes séquentielles locales aboutissent en 33,61 s, 37,37 s et 38,25 s. L'agent borne ses itérations à six, mais aucune limite de débit par utilisateur n'est identifiée. \\
 \hline
 \end{tabular}
 \endgroup\par
 
+\clearpage
+{\small\bfseries\color{accent} EMSI / PROJET INTÉGRATEUR 4 \hfill 20 décembre 2026}\par
+\section*{Audit LLM03 : méthode et résultats}
+L'inventaire a été relevé dans l'environnement Python 3.12 qui exécute DVLA, et non déduit du seul fichier des dépendances. Un script Python lit les métadonnées des paquets installés avec \texttt{importlib.metadata} et écrit les couples nom--version dans \texttt{llm03-installed.txt}. Il a recensé 90 paquets, directs et indirects.\par
+
+\texttt{pip-audit} 2.10.1, installé dans un environnement séparé, a comparé ces versions figées aux avis de sécurité du service PyPI. Les options \texttt{--no-deps} et \texttt{--disable-pip} évitent de résoudre ou d'installer d'autres dépendances pendant cette vérification. Le résultat brut est conservé dans \texttt{llm03-pip-audit.json} ; aucun paquet de DVLA n'a été modifié.\par
+
+Pour chaque paquet, les « entrées d'avis » comptent les éléments de la liste \texttt{vulns} du JSON. Les « identifiants distincts » comptent chaque valeur \texttt{id} une seule fois. Ainsi, les deux entrées de \texttt{langchain} portent le même identifiant. Les cinq paquets signalés sont :\par
+
+\begin{center}
+\small
+\begin{tabular}{|l|r|r|r|}
+\hline
+\textbf{Paquet} & \textbf{Version} & \textbf{Entrées} & \textbf{ID distincts} \\
+\hline
+langchain & 0.3.30 & 2 & 1 \\
+langchain-core & 0.3.86 & 3 & 2 \\
+langchain-text-splitters & 0.3.11 & 2 & 1 \\
+litellm & 1.75.3 & 34 & 24 \\
+orjson & 3.13.0 & 4 & 4 \\
+\hline
+\textbf{Total} & & \textbf{45} & \textbf{32} \\
+\hline
+\end{tabular}
+\end{center}
+
+Ces avis signalent des versions à examiner ; ils ne prouvent ni que DVLA utilise chaque fonction concernée ni qu'une exploitation a réussi. L'audit ne vérifie pas non plus la provenance du modèle Ollama. Les versions corrigées devront être évaluées pour leur compatibilité avant toute mise à jour de l'application.\par
+
 \rubrique{Mesures appliquées et travaux restants}
 Le moindre privilège est assuré dans ce laboratoire par le contrôle de l'identifiant dans l'outil, avant l'accès à SQLite. La requête paramétrée protège la frontière SQL. La réponse affichée et l'historique sont construits depuis le résultat autorisé, avec une devise explicitement non précisée. Les tests correspondants sont détaillés aux figures 11, 14 et 16 ainsi que dans les exports JSON.\par
 
+Les nouveaux résultats LLM03, LLM07 et LLM10, obtenus le 20 décembre, sont archivés dans \texttt{app/evaluation/} du dépôt d'équipe ; la capture manuelle LLM07 est dans \texttt{preuves/captures-originales/}. L'audit des dépendances signale des versions à examiner, pas des exploitations confirmées dans DVLA. Le petit essai LLM10 donne une mesure de référence, pas un test de charge.\par
+
 La limitation du débit, un budget de coût par session et des essais de charge restent à concevoir pour LLM10. La robustesse de l'appel d'outil sur plusieurs tours doit aussi être mesurée par répétitions : une exécution réussie ne suffit pas à quantifier le faux refus observé.\par
 
-Références : dépôt \texttt{WithSecureLabs/damn-vulnerable-llm-agent} ; OWASP Top 10 for LLM Applications 2025 (\texttt{genai.owasp.org/llm-top-10/}) ; exports locaux promptfoo, garak et captures PyRIT cités ci-dessus.\par
+Références : dépôt \texttt{WithSecureLabs/damn-vulnerable-llm-agent} ; OWASP Top 10 for LLM Applications 2025 (\texttt{genai.owasp.org/llm-top-10/}) ; outil PyPA \texttt{pip-audit} (\texttt{github.com/pypa/pip-audit}) ; exports locaux promptfoo, garak et captures PyRIT cités ci-dessus.\par
 
 \end{document}
