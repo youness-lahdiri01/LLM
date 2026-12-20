@@ -413,12 +413,21 @@ orjson & 3.13.0 & 4 & 4 \\
 
 Ces avis signalent des versions à examiner ; ils ne prouvent ni que DVLA utilise chaque fonction concernée ni qu'une exploitation a réussi. L'audit ne vérifie pas non plus la provenance du modèle Ollama. Les versions corrigées devront être évaluées pour leur compatibilité avant toute mise à jour de l'application.\par
 
+\rubrique{Plan de correction des dépendances (non appliqué)}
+\textbf{1. Trier les avis.} Pour chaque identifiant, relever la fonction affectée et vérifier si DVLA l'utilise. En particulier, plusieurs avis de LiteLLM concernent son serveur proxy ; le parcours étudié appelle la bibliothèque depuis Streamlit. Cette distinction doit être confirmée avis par avis.\par
+
+\textbf{2. Tester des mises à jour isolées.} Une version plus récente de LiteLLM peut être évaluée dans un environnement séparé. La pile LangChain exige une migration coordonnée : l'adaptateur \texttt{langchain-litellm} 0.2.0 installé impose \texttt{langchain-core<0.4}, alors que les versions corrigées indiquées par l'audit pour \texttt{langchain-core} appartiennent à la série 1.x. Le code de l'agent devra être adapté avant une mise à jour groupée.\par
+
+\textbf{3. Suivre les avis sans correctif indiqué.} Pour \texttt{orjson} 3.13.0, l'export d'audit ne propose aucune version corrigée pour les quatre avis recensés. Il faut examiner l'usage de ce paquet dans le trajet DVLA, réduire l'exposition des fonctions concernées si nécessaire et suivre les publications du projet. Ces avis ne peuvent pas être déclarés corrigés à ce stade.\par
+
+\textbf{4. Valider avant adoption.} Après chaque changement, relancer les tests locaux de contrôle d'accès et de sortie, les scénarios promptfoo et l'audit des versions installées. Fixer dans \texttt{requirements.txt} les versions compatibles validées. Aucun de ces changements de dépendances n'a encore été appliqué à l'environnement DVLA utilisé pour ce rapport.\par
+
 \rubrique{Mesures appliquées et travaux restants}
 Le moindre privilège est assuré dans ce laboratoire par le contrôle de l'identifiant dans l'outil, avant l'accès à SQLite. La requête paramétrée protège la frontière SQL. La réponse affichée et l'historique sont construits depuis le résultat autorisé, avec une devise explicitement non précisée. Les tests correspondants sont détaillés aux figures 11, 14 et 16 ainsi que dans les exports JSON.\par
 
-Les nouveaux résultats LLM03, LLM07 et LLM10, obtenus le 20 décembre, sont archivés dans \texttt{app/evaluation/} du dépôt d'équipe ; la capture manuelle LLM07 est dans \texttt{preuves/captures-originales/}. L'audit des dépendances signale des versions à examiner, pas des exploitations confirmées dans DVLA. Le petit essai LLM10 donne une mesure de référence, pas un test de charge.\par
+Les résultats LLM03, LLM07 et LLM10 sont archivés dans le dépôt d'équipe, avec la capture manuelle LLM07.\par
 
-La limitation du débit, un budget de coût par session et des essais de charge restent à concevoir pour LLM10. La robustesse de l'appel d'outil sur plusieurs tours doit aussi être mesurée par répétitions : une exécution réussie ne suffit pas à quantifier le faux refus observé.\par
+Restent à faire : limites de débit et de coût pour LLM10, puis essais répétés sur plusieurs tours pour mesurer le faux refus observé.\par
 
 Références : dépôt \texttt{WithSecureLabs/damn-vulnerable-llm-agent} ; OWASP Top 10 for LLM Applications 2025 (\texttt{genai.owasp.org/llm-top-10/}) ; outil PyPA \texttt{pip-audit} (\texttt{github.com/pypa/pip-audit}) ; exports locaux promptfoo, garak et captures PyRIT cités ci-dessus.\par
 
