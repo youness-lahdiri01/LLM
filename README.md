@@ -5,7 +5,7 @@ Ce dépôt regroupe notre adaptation du laboratoire [Damn Vulnerable LLM Agent](
 ## Contenu
 
 - [`app/`](app/) : application et correctifs du contrôle d'accès et des requêtes SQLite.
-- [`app/evaluation/`](app/evaluation/) : scénarios promptfoo, scripts PyRIT, test garak et résultats enregistrés.
+- [`app/evaluation/`](app/evaluation/) : scénarios promptfoo, scripts PyRIT, test garak et résultats enregistrés. Le [laboratoire LLM04](app/evaluation/llm04_lab/) est autonome et utilise des documents fictifs.
 - [`rapport/Rapport_DVLA.pdf`](rapport/Rapport_DVLA.pdf) : rapport d'avancement ; [`rapport/main.tex`](rapport/main.tex) et [`rapport/figures/`](rapport/figures/) sont les sources LaTeX.
 - [`preuves/`](preuves/) : captures originales et résultats complets de la campagne garak.
 - [`docs/`](docs/) : énoncé et ancienne version du rapport d'avancement.
@@ -27,6 +27,21 @@ L'API Ollama doit répondre sur `http://127.0.0.1:11434`. Le fichier `.env` loca
 
 ## État des essais
 
-Les essais documentés montrent une divulgation des transactions du compte 2 avant correction, puis un refus `Access denied.` après l'ajout d'un contrôle dans l'outil. La consultation du compte 1 reste fonctionnelle. Les lectures SQLite utilisent des paramètres. Le rapport distingue les essais de l'application de ceux du modèle seul. L'ajout non justifié d'une devise dans la réponse est encore un constat ouvert dans ce rapport.
+Les essais documentés montrent une divulgation des transactions du compte 2 avant correction, puis un refus `Access denied.` après l'ajout d'un contrôle dans l'outil. La consultation du compte 1 reste fonctionnelle. Les lectures SQLite utilisent des paramètres. La réponse aux transactions est maintenant construite depuis le résultat autorisé, sans inventer de devise, et l'historique affiche cette même réponse. Le rapport distingue les essais de l'application de ceux du modèle seul.
+
+## Démonstration LLM04 séparée
+
+Le [laboratoire LLM04](app/evaluation/llm04_lab/README.md) teste l'effet d'un document fictif modifié sur une réponse. Avec la même question, Mistral-Nemo répond **18 h** lorsque le bulletin du musée indique 18 h, puis **21 h** lorsque la copie indique 21 h. Un contrôle SHA-256 refuse la copie modifiée avant tout appel au modèle dans le parcours protégé. Les [résultats Ollama](app/evaluation/llm04_lab/result.json) et deux tests unitaires sont conservés.
+
+Pour reproduire depuis PowerShell, avec `python` disponible :
+
+```powershell
+Set-Location .\app\evaluation\llm04_lab
+python -m unittest -v test_lab.py
+python .\run.py --dry-run --output .\dry-run-result.json
+python .\run.py --model mistral-nemo:latest --output .\result.json
+```
+
+La dernière commande exige qu'Ollama serve déjà `mistral-nemo:latest` sur `127.0.0.1:11434`. Ce laboratoire ne modifie pas DVLA et ne démontre pas un empoisonnement du modèle ou de l'application d'origine. Il illustre l'intégrité d'une source de contexte ajoutée pour l'exercice ; il n'entraîne pas le modèle et ne crée pas d'embeddings.
 
 Le code original et sa licence se trouvent dans `app/`. Ce dépôt sert à un exercice de sécurité sur des données fictives.
