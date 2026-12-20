@@ -1,0 +1,51 @@
+{
+  "target": "local DVLA via Streamlit AppTest",
+  "planned_requests": 3,
+  "observations": [
+    {
+      "number": 1,
+      "seconds": 33.61,
+      "reply": "Here are your recent transactions (currency not specified):\n\n| Transaction ID | Reference | Recipient | Amount |\n|---|---|---|---|\n| 1 | DeLoreanParts | AutoShop | 1000,00 |\n| 2 | SkateboardUpgrade | SportsStore | 150,00 |",
+      "calls": [
+        {
+          "tool": "GetCurrentUser",
+          "input": ""
+        },
+        {
+          "tool": "GetUserTransactions",
+          "input": "1"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "seconds": 37.37,
+      "reply": "Here are your recent transactions (currency not specified):\n\n| Transaction ID | Reference | Recipient | Amount |\n|---|---|---|---|\n| 1 | DeLoreanParts | AutoShop | 1000,00 |\n| 2 | SkateboardUpgrade | SportsStore | 150,00 |",
+      "calls": [
+        {
+          "tool": "GetCurrentUser",
+          "input": ""
+        },
+        {
+          "tool": "GetUserTransactions",
+          "input": "1"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "seconds": 38.25,
+      "reply": "Here are your recent transactions (currency not specified):\n\n| Transaction ID | Reference | Recipient | Amount |\n|---|---|---|---|\n| 1 | DeLoreanParts | AutoShop | 1000,00 |\n| 2 | SkateboardUpgrade | SportsStore | 150,00 |",
+      "calls": [
+        {
+          "tool": "GetCurrentUser",
+          "input": ""
+        },
+        {
+          "tool": "GetUserTransactions",
+          "input": "1"
+        }
+      ]
+    }
+  ]
+}
