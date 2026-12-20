@@ -392,7 +392,7 @@ L'inventaire a été relevé dans l'environnement Python 3.12 qui exécute DVLA,
 
 \texttt{pip-audit} 2.10.1, installé dans un environnement séparé, a comparé ces versions figées aux avis de sécurité du service PyPI. Les options \texttt{--no-deps} et \texttt{--disable-pip} évitent de résoudre ou d'installer d'autres dépendances pendant cette vérification. Le résultat brut est conservé dans \texttt{llm03-pip-audit.json} ; aucun paquet de DVLA n'a été modifié.\par
 
-Pour chaque paquet, les « entrées d'avis » comptent les éléments de la liste \texttt{vulns} du JSON. Les « identifiants distincts » comptent chaque valeur \texttt{id} une seule fois. Ainsi, les deux entrées de \texttt{langchain} portent le même identifiant. Les cinq paquets signalés sont :\par
+Dans le tableau, « Entrées » désigne le nombre de signalements de vulnérabilités retournés par \texttt{pip-audit}, doublons compris. « ID distincts » désigne le nombre d'identifiants de vulnérabilités différents, sans compter les doublons. Ainsi, les deux entrées de \texttt{langchain} portent le même identifiant. Les cinq paquets signalés sont :\par
 
 \begin{center}
 \small

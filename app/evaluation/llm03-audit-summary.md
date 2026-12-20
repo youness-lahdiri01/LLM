@@ -13,6 +13,8 @@ Outil : `pip-audit 2.10.1`, installé dans un environnement séparé. Analyse d'
 | orjson | 3.13.0 | 4 | 4 |
 | **Total** | | **45** | **32** |
 
+**Entrées d'avis** : nombre de signalements de vulnérabilités retournés par `pip-audit`, doublons compris. **Identifiants distincts** : nombre d'identifiants de vulnérabilités différents, sans compter les doublons.
+
 Ces chiffres sont des **signalements de versions installées**, pas 32 exploitations démontrées contre DVLA. Certaines alertes visent des fonctionnalités que l'application n'utilise peut-être pas ; chaque avis doit être rapproché du trajet réel `Streamlit → LangChain/LiteLLM → Ollama → outils → SQLite`. `requirements.txt` ne fixe pas toutes les versions : une nouvelle installation pourrait produire un autre inventaire. Les versions corrigées proposées pour certains paquets changent de version majeure ; ne pas les installer en bloc sans vérifier la compatibilité et relancer les tests de l'application.
 
 Cet audit porte sur les paquets Python. Il ne vérifie ni la provenance ni l'intégrité du modèle téléchargé par Ollama ; cette partie de la chaîne d'approvisionnement reste ouverte.
