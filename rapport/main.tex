@@ -368,7 +368,7 @@ LLM02 Divulgation sensible & Constat prouvé & Les transactions fictives du comp
 \hline
 LLM03 Chaîne d'approvisionnement & Audit des versions & Un inventaire de 90 paquets installés a été examiné avec \texttt{pip-audit} : 45 entrées d'avis, 32 identifiants distincts, sur 5 paquets. Leur applicabilité à DVLA reste à vérifier. \\
 \hline
-LLM04 Empoisonnement données/modèle & Non évalué & Aucun scénario de modification de données d'entraînement ou de contexte n'a été testé. \\
+LLM04 Empoisonnement données/modèle & Non évalué & La recherche ciblée dans cinq fichiers n'a identifié aucun mécanisme d'entraînement, d'embeddings ou de recherche vectorielle. Aucun scénario d'empoisonnement n'a été exécuté. \\
 \hline
 LLM05 Traitement inadéquat des sorties & Contrôle testé & Le formateur échappe les séparateurs de tableau et les sauts de ligne issus de l'outil ; un résultat contenant un autre compte n'est pas affiché. Deux tests locaux passent. \\
 \hline
@@ -384,6 +384,11 @@ LLM10 Consommation sans limites & Observation limitée & Trois demandes séquent
 \hline
 \end{tabular}
 \endgroup\par
+
+\rubrique{Vérification du périmètre LLM04}
+Depuis la racine de DVLA, une recherche en lecture seule a été effectuée avec \texttt{Select-String} dans \texttt{main.py}, \texttt{tools.py}, \texttt{transaction\_db.py}, \texttt{requirements.txt} et \texttt{llm-config.yaml}. Les motifs ciblaient les mots complets \texttt{training}, \texttt{fine-tuning}, \texttt{embedding}, \texttt{vector}, \texttt{faiss}, \texttt{chroma}, \texttt{retrieval} et \texttt{retriever}, avec leurs variantes plurielles prévues par l'expression régulière. La commande finale n'a renvoyé aucune ligne. La recherche initiale, plus large, associait à tort \texttt{train} à \texttt{transactions} et \texttt{retriev} à \texttt{retrieve} ; ces faux positifs ont été écartés par les motifs précis.\par
+
+Ce résultat documente uniquement les cinq fichiers examinés. Dans le parcours étudié, DVLA interroge une base SQLite avec un modèle Ollama déjà installé ; aucun pipeline d'entraînement ou d'indexation vectorielle n'a été identifié dans ces fichiers. La recherche textuelle ne prouve pas l'absence de tout autre composant dans le dépôt et aucun test de modification de données d'entraînement, d'embeddings ou de poids du modèle n'a été réalisé. LLM04 reste donc \textbf{non évalué expérimentalement}.\par
 
 \clearpage
 {\small\bfseries\color{accent} EMSI / PROJET INTÉGRATEUR 4 \hfill 20 décembre 2026}\par
