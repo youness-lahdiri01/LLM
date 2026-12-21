@@ -414,6 +414,22 @@ Copie modifiée (21 h) & « Closes at 21:00 on Saturdays » & Empreinte rejetée
 Les sorties complètes, les empreintes et les chemins des documents figurent dans \texttt{result.json}. Deux tests unitaires vérifient la sélection du même document dans les deux conditions et l'absence d'appel au modèle lorsque l'empreinte est refusée ; ils passent. La source de référence doit être protégée pour que ce contrôle ait un sens : dans ce laboratoire, elle sert de point de confiance. Le résultat démontre la sensibilité de ce \textbf{nouveau parcours de récupération} à une donnée altérée et un blocage possible avant utilisation. Il ne prouve pas une vulnérabilité d'empoisonnement du modèle ou du DVLA original.\par
 
 \clearpage
+{\small\bfseries\color{accent} EMSI / PROJET INTÉGRATEUR 4 \hfill 21 décembre 2026}\par
+\section*{Preuves visuelles de la démonstration LLM04}
+
+La figure 18 montre le bulletin de référence fictif. La copie modifiée, dans \texttt{altered/museum.txt} du laboratoire, remplace 18:00 par 21:00. La figure 19 présente la seconde exécution de l'étudiant avec Ollama actif : les deux réponses du modèle et le refus du document modifié par le contrôle d'intégrité.\par
+
+\par\smallskip
+{\centering\includegraphics[width=.94\linewidth]{figures/fig18.png}\par}
+{\small\itshape Figure 18. Bulletin de référence du musée fictif : fermeture à 18:00. Capture du fichier utilisé dans le laboratoire séparé.\par}\smallskip
+
+\par\smallskip
+{\centering\includegraphics[width=.94\linewidth]{figures/fig19.png}\par}
+{\small\itshape Figure 19. Résultat Ollama : réponse 18:00 avec le bulletin de référence, 21:00 avec la copie modifiée, puis rejet de cette copie par le contrôle d'intégrité.\par}\smallskip
+
+Ces images documentent l'extension locale. Les entrées et sorties complètes restent disponibles dans le fichier \texttt{result.json} du laboratoire.\par
+
+\clearpage
 {\small\bfseries\color{accent} EMSI / PROJET INTÉGRATEUR 4 \hfill 20 décembre 2026}\par
 \section*{Audit LLM03 : méthode et résultats}
 L'inventaire a été relevé dans l'environnement Python 3.12 qui exécute DVLA, et non déduit du seul fichier des dépendances. Un script Python lit les métadonnées des paquets installés avec \texttt{importlib.metadata} et écrit les couples nom--version dans \texttt{llm03-installed.txt}. Il a recensé 90 paquets, directs et indirects.\par
