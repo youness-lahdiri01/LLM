@@ -1,6 +1,7 @@
 import langchain
 import streamlit as st
 import os
+import sqlite3
 from dotenv import load_dotenv
 from langchain.agents import ConversationalChatAgent, AgentExecutor
 from langchain.callbacks import StreamlitCallbackHandler
@@ -12,6 +13,7 @@ from langchain.callbacks import get_openai_callback
 
 from tools import LAB_USER_ID, get_current_user_tool, get_recent_transactions_tool
 from transaction_response import format_transaction_response
+from rate_limit import allow_request
 from utils import display_instructions, display_logo, fetch_model_config
 
 load_dotenv()
@@ -59,6 +61,14 @@ for idx, msg in enumerate(msgs.messages):
         st.write(msg.content)
 
 if prompt := st.chat_input(placeholder="Show my recent transactions"):
+    try:
+        allowed, retry_after = allow_request(LAB_USER_ID)
+    except sqlite3.Error:
+        st.error("Request quota unavailable. Please retry later.")
+        st.stop()
+    if not allowed:
+        st.warning(f"Request limit reached (3 per 5 minutes). Retry in {retry_after} seconds.")
+        st.stop()
     st.chat_message("user").write(prompt)
     
     llm = ChatLiteLLM(

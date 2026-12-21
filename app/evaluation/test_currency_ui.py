@@ -1,6 +1,8 @@
 """Regression checks for the displayed reply and Streamlit conversation history."""
 
 import unittest
+import tempfile
+import rate_limit
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -35,6 +37,13 @@ class FakeExecutor:
 
 
 class CurrencyUiTests(unittest.TestCase):
+    def setUp(self):
+        directory = tempfile.TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        quota = patch.object(rate_limit, "RATE_DB", Path(directory.name) / "quota.db")
+        quota.start()
+        self.addCleanup(quota.stop)
+
     def run_case(self, tool_result, account, prompt):
         executor = FakeExecutor(tool_result, account)
         with patch("langchain_litellm.ChatLiteLLM", return_value=object()), \

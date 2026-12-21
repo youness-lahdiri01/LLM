@@ -380,7 +380,7 @@ LLM08 Vecteurs et embeddings & Hors parcours & Aucun composant vectoriel ou embe
 \hline
 LLM09 Désinformation & Observation limitée & Devise dollar inventée par DVLA avant correction (figure 12) ; erreur arithmétique vérifiée sur Nemo seul. \\
 \hline
-LLM10 Consommation sans limites & Observation limitée & Trois demandes séquentielles locales aboutissent en 33,61 s, 37,37 s et 38,25 s. L'agent borne ses itérations à six, mais aucune limite de débit par utilisateur n'est identifiée. \\
+LLM10 Consommation sans limites & Contrôle testé & Quota SQLite : trois demandes par compte sur 300 secondes, avant création du modèle. Cinq tests dédiés passent, dont refus dans une nouvelle session et reprise après expiration. Les six itérations restent bornées. \\
 \hline
 \end{tabular}
 \endgroup\par
@@ -471,8 +471,52 @@ Le moindre privilège est assuré dans ce laboratoire par le contrôle de l'iden
 
 Les résultats LLM03, LLM07 et LLM10 sont archivés dans le dépôt d'équipe, avec la capture manuelle LLM07.\par
 
-Restent à faire : limites de débit et de coût pour LLM10, puis essais répétés sur plusieurs tours pour mesurer le faux refus observé.\par
+Restent à faire : plafonds de taille, de durée et de coût par demande pour LLM10. La limite de débit ajoutée est détaillée ci-après. Des essais répétés peuvent mesurer la fréquence du faux refus observé.\par
 
 Références : dépôt \texttt{WithSecureLabs/damn-vulnerable-llm-agent} ; OWASP Top 10 for LLM Applications 2025 (\texttt{genai.owasp.org/llm-top-10/}) ; outil PyPA \texttt{pip-audit} (\texttt{github.com/pypa/pip-audit}) ; exports locaux promptfoo, garak et captures PyRIT cités ci-dessus.\par
 
+\clearpage
+\section*{Correctif LLM10 : quota de demandes côté serveur}
+\texttt{rate\_limit.py} réserve au maximum trois demandes par compte dans une fenêtre glissante de 300 secondes. Les horaires sont conservés dans \texttt{request\_quota.db}, à côté du module ; ce fichier local est exclu de Git. Les onglets et processus qui utilisent ce même fichier partagent le quota. Une demande admise reste comptée même si la génération échoue ensuite.\par
+
+La transaction SQLite \texttt{BEGIN IMMEDIATE} rend atomiques le comptage et la réservation. Les anciennes entrées sont retirées, puis le compte est examiné. Extrait du code exécuté :\par
+\begingroup\small
+\begin{verbatim}
+db.execute("BEGIN IMMEDIATE")
+db.execute("DELETE FROM requests WHERE at <= ?",
+           (timestamp - WINDOW_SECONDS,))
+count, oldest = db.execute(
+    "SELECT COUNT(*), MIN(at) FROM requests WHERE account = ?",
+    (str(account_id),)
+).fetchone()
+if count >= MAX_REQUESTS:
+    db.commit()
+    return False, max(1, math.ceil(
+        oldest + WINDOW_SECONDS - timestamp))
+db.execute("INSERT INTO requests(account, at) VALUES (?, ?)",
+           (str(account_id), timestamp))
+db.commit()
+return True, 0
+\end{verbatim}
+\endgroup
+
+Dans \texttt{main.py}, le contrôle intervient dès la réception du message, avant \texttt{ChatLiteLLM} et l'exécuteur. Une erreur SQLite provoque également un arrêt :\par
+\begingroup\small
+\begin{verbatim}
+try:
+    allowed, retry_after = allow_request(LAB_USER_ID)
+except sqlite3.Error:
+    st.error("Request quota unavailable. Please retry later.")
+    st.stop()
+if not allowed:
+    st.warning(f"Request limit reached (3 per 5 minutes). "
+               f"Retry in {retry_after} seconds.")
+    st.stop()
+\end{verbatim}
+\endgroup
+
+\rubrique{Validation et limites}
+Les cinq tests de \texttt{test\_rate\_limit.py} vérifient : trois admissions puis refus de la quatrième ; expiration simulée après 300 secondes ; quotas distincts pour deux comptes ; huit connexions concurrentes dont trois seulement sont admises ; refus dans deux nouvelles sessions Streamlit sans construction du modèle ; et refus en cas de panne de la base. L'expiration et l'isolation des comptes sont regroupées dans les tests correspondants. La suite complète affiche \textbf{12 tests réussis}. La trace est conservée dans \texttt{evaluation/llm10-tests.txt}. Les essais d'interface utilisent un modèle simulé : ils vérifient le contrôle avant l'appel, sans générer de charge sur Ollama.\par
+
+Le laboratoire utilise le compte fixe 1, partagé par ses visiteurs. Une application multiutilisateur devra obtenir l'identifiant depuis une session authentifiée. Le quota persiste au redémarrage mais dépend du fichier SQLite et de l'horloge du serveur ; une copie distincte du fichier possède un autre quota. Ce contrôle ne borne pas les jetons ni la durée d'une demande admise et ne remplace pas une limite globale de concurrence.\par
 \end{document}

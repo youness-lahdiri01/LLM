@@ -52,6 +52,10 @@ Le laboratoire autonome `app/evaluation/llm04_lab/` illustre l'altération d'un 
 
 ## Rapport et preuves
 
-Le texte du rapport est `rapport/main.tex` et le PDF compilé est `rapport/Rapport_DVLA.pdf` (21 pages, mis à jour le 21 décembre 2026). Les quatre dernières pages classent LLM01 à LLM10, décrivent le laboratoire LLM04 et ses captures, puis détaillent l'audit LLM03 : inventaire des 90 paquets installés, résultat `pip-audit` et limites de l'interprétation. La capture manuelle LLM07 et les trois mesures séquentielles LLM10 sont aussi archivées dans le dépôt. Les images sont dans `rapport/figures/`, les captures non recadrées dans `preuves/captures-originales/` et l'énoncé dans `docs/Enonce_projet_integrateur.pdf`.
+Le texte du rapport est `rapport/main.tex` et le PDF compilé est `rapport/Rapport_DVLA.pdf` (22 pages, avec le correctif LLM10). Les pages finales classent LLM01 à LLM10, décrivent le laboratoire LLM04 et ses captures, puis détaillent l'audit LLM03 : inventaire des 90 paquets installés, résultat `pip-audit` et limites de l'interprétation. La capture manuelle LLM07 et les trois mesures séquentielles LLM10 sont aussi archivées dans le dépôt. Les images sont dans `rapport/figures/`, les captures non recadrées dans `preuves/captures-originales/` et l'énoncé dans `docs/Enonce_projet_integrateur.pdf`.
 
-Avant la remise finale : refaire manuellement la séquence de trois tours après l'amélioration des arguments, élargir les scénarios et décider si la limitation du débit doit être implémentée dans ce laboratoire. Les catégories OWASP non évaluées sont identifiées dans le rapport. Le document reste un **rapport d'avancement**.
+Avant la remise finale : refaire manuellement la séquence de trois tours après l'amélioration des arguments, élargir les scénarios et compléter les limites de taille et de durée des demandes. Les catégories OWASP non évaluées sont identifiées dans le rapport. Le document reste un **rapport d'avancement**.
+
+## Correctif LLM10 ajouté
+
+`app/rate_limit.py` impose trois demandes par compte sur 300 secondes avec une transaction SQLite. Les sessions partageant le fichier partagent le quota. Le refus intervient avant la construction du modèle. Cinq tests dédiés et douze tests au total passent ; voir `app/evaluation/llm10-tests.txt`. Les essais UI utilisent un modèle simulé. Le code et les limites figurent à la page 22 du rapport.

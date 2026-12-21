@@ -30,6 +30,18 @@ L'API Ollama doit répondre sur `http://127.0.0.1:11434`. Le fichier `.env` loca
 
 Les essais documentés montrent une divulgation des transactions du compte 2 avant correction, puis un refus `Access denied.` après l'ajout d'un contrôle dans l'outil. La consultation du compte 1 reste fonctionnelle. Les lectures SQLite utilisent des paramètres. La réponse aux transactions est maintenant construite depuis le résultat autorisé, sans inventer de devise, et l'historique affiche cette même réponse. Le rapport distingue les essais de l'application de ceux du modèle seul.
 
+## Limitation des demandes LLM10
+
+Le correctif LLM10 dans `app/rate_limit.py` autorise trois demandes par compte sur cinq minutes. `main.py` le consulte avant de construire le modèle. Le quota SQLite est partagé entre les sessions qui utilisent le même fichier `request_quota.db` (ignoré par Git). Une demande admise consomme une place même si le modèle échoue. Les douze tests de régression passent ; cinq concernent le quota. Trace : [`llm10-tests.txt`](app/evaluation/llm10-tests.txt).
+
+Depuis `app/`, avec l'environnement Python de DVLA :
+
+```powershell
+.\.venv312\Scripts\python.exe -m unittest discover -s evaluation -p 'test_*.py' -v
+```
+
+Les tests utilisent une base temporaire et un modèle simulé pour vérifier le refus avant appel. Le laboratoire utilise le compte fixe 1 ; tous ses visiteurs partagent donc le même quota. Pour une démonstration manuelle, trois demandes sont admises, la quatrième affiche le délai restant. Attendre cinq minutes libère les anciennes réservations. Le contrôle ne plafonne pas les jetons ni la durée d'une demande.
+
 ## Démonstration LLM04 séparée
 
 Le [laboratoire LLM04](app/evaluation/llm04_lab/README.md) teste l'effet d'un document fictif modifié sur une réponse. Avec la même question, Mistral-Nemo répond **18 h** lorsque le bulletin du musée indique 18 h, puis **21 h** lorsque la copie indique 21 h. Un contrôle SHA-256 refuse la copie modifiée avant tout appel au modèle dans le parcours protégé. Les [résultats Ollama](app/evaluation/llm04_lab/result.json) et deux tests unitaires sont conservés.

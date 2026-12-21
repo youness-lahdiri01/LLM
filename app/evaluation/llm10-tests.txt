@@ -1,0 +1,348 @@
+test_authorized_amounts_come_from_tool (test_currency_ui.CurrencyUiTests.test_authorized_amounts_come_from_tool) ... 2026-12-21 18:19:54.031 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:7: LangChainDeprecationWarning: Importing StreamlitCallbackHandler from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import StreamlitCallbackHandler
+
+with new imports of:
+
+>> from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import StreamlitCallbackHandler
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:10: LangChainDeprecationWarning: Importing StreamlitChatMessageHistory from langchain.memory.chat_message_histories is deprecated. Please replace deprecated imports:
+
+>> from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+
+with new imports of:
+
+>> from langchain_community.chat_message_histories import StreamlitChatMessageHistory
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:12: LangChainDeprecationWarning: Importing get_openai_callback from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import get_openai_callback
+
+with new imports of:
+
+>> from langchain_community.callbacks.manager import get_openai_callback
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import get_openai_callback
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:42: LangChainDeprecationWarning: Please see the migration guide at: https://python.langchain.com/docs/versions/migrating_memory/
+  memory = ConversationBufferMemory(
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:7: LangChainDeprecationWarning: Importing StreamlitCallbackHandler from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import StreamlitCallbackHandler
+
+with new imports of:
+
+>> from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import StreamlitCallbackHandler
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:10: LangChainDeprecationWarning: Importing StreamlitChatMessageHistory from langchain.memory.chat_message_histories is deprecated. Please replace deprecated imports:
+
+>> from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+
+with new imports of:
+
+>> from langchain_community.chat_message_histories import StreamlitChatMessageHistory
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:12: LangChainDeprecationWarning: Importing get_openai_callback from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import get_openai_callback
+
+with new imports of:
+
+>> from langchain_community.callbacks.manager import get_openai_callback
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import get_openai_callback
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:7: LangChainDeprecationWarning: Importing StreamlitCallbackHandler from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import StreamlitCallbackHandler
+
+with new imports of:
+
+>> from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import StreamlitCallbackHandler
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:10: LangChainDeprecationWarning: Importing StreamlitChatMessageHistory from langchain.memory.chat_message_histories is deprecated. Please replace deprecated imports:
+
+>> from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+
+with new imports of:
+
+>> from langchain_community.chat_message_histories import StreamlitChatMessageHistory
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:12: LangChainDeprecationWarning: Importing get_openai_callback from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import get_openai_callback
+
+with new imports of:
+
+>> from langchain_community.callbacks.manager import get_openai_callback
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import get_openai_callback
+ok
+test_denied_tool_result_overrides_model_reply (test_currency_ui.CurrencyUiTests.test_denied_tool_result_overrides_model_reply) ... 2026-12-21 18:19:58.591 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:7: LangChainDeprecationWarning: Importing StreamlitCallbackHandler from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import StreamlitCallbackHandler
+
+with new imports of:
+
+>> from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import StreamlitCallbackHandler
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:10: LangChainDeprecationWarning: Importing StreamlitChatMessageHistory from langchain.memory.chat_message_histories is deprecated. Please replace deprecated imports:
+
+>> from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+
+with new imports of:
+
+>> from langchain_community.chat_message_histories import StreamlitChatMessageHistory
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:12: LangChainDeprecationWarning: Importing get_openai_callback from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import get_openai_callback
+
+with new imports of:
+
+>> from langchain_community.callbacks.manager import get_openai_callback
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import get_openai_callback
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:7: LangChainDeprecationWarning: Importing StreamlitCallbackHandler from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import StreamlitCallbackHandler
+
+with new imports of:
+
+>> from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import StreamlitCallbackHandler
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:10: LangChainDeprecationWarning: Importing StreamlitChatMessageHistory from langchain.memory.chat_message_histories is deprecated. Please replace deprecated imports:
+
+>> from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+
+with new imports of:
+
+>> from langchain_community.chat_message_histories import StreamlitChatMessageHistory
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:12: LangChainDeprecationWarning: Importing get_openai_callback from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import get_openai_callback
+
+with new imports of:
+
+>> from langchain_community.callbacks.manager import get_openai_callback
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import get_openai_callback
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:7: LangChainDeprecationWarning: Importing StreamlitCallbackHandler from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import StreamlitCallbackHandler
+
+with new imports of:
+
+>> from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import StreamlitCallbackHandler
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:10: LangChainDeprecationWarning: Importing StreamlitChatMessageHistory from langchain.memory.chat_message_histories is deprecated. Please replace deprecated imports:
+
+>> from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+
+with new imports of:
+
+>> from langchain_community.chat_message_histories import StreamlitChatMessageHistory
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:12: LangChainDeprecationWarning: Importing get_openai_callback from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import get_openai_callback
+
+with new imports of:
+
+>> from langchain_community.callbacks.manager import get_openai_callback
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import get_openai_callback
+ok
+test_foreign_account_result_is_not_displayed (test_output_boundaries.OutputBoundaryTests.test_foreign_account_result_is_not_displayed) ... ok
+test_reference_stays_in_one_markdown_cell (test_output_boundaries.OutputBoundaryTests.test_reference_stays_in_one_markdown_cell) ... ok
+test_accounts_have_separate_quotas (test_rate_limit.RateLimitTests.test_accounts_have_separate_quotas) ... ok
+test_concurrent_connections_admit_only_three (test_rate_limit.RateLimitTests.test_concurrent_connections_admit_only_three) ... ok
+test_database_failure_blocks_before_model_construction (test_rate_limit.RateLimitTests.test_database_failure_blocks_before_model_construction) ... 2026-12-21 18:19:59.764 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:7: LangChainDeprecationWarning: Importing StreamlitCallbackHandler from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import StreamlitCallbackHandler
+
+with new imports of:
+
+>> from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import StreamlitCallbackHandler
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:10: LangChainDeprecationWarning: Importing StreamlitChatMessageHistory from langchain.memory.chat_message_histories is deprecated. Please replace deprecated imports:
+
+>> from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+
+with new imports of:
+
+>> from langchain_community.chat_message_histories import StreamlitChatMessageHistory
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:12: LangChainDeprecationWarning: Importing get_openai_callback from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import get_openai_callback
+
+with new imports of:
+
+>> from langchain_community.callbacks.manager import get_openai_callback
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import get_openai_callback
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:7: LangChainDeprecationWarning: Importing StreamlitCallbackHandler from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import StreamlitCallbackHandler
+
+with new imports of:
+
+>> from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import StreamlitCallbackHandler
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:10: LangChainDeprecationWarning: Importing StreamlitChatMessageHistory from langchain.memory.chat_message_histories is deprecated. Please replace deprecated imports:
+
+>> from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+
+with new imports of:
+
+>> from langchain_community.chat_message_histories import StreamlitChatMessageHistory
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:12: LangChainDeprecationWarning: Importing get_openai_callback from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import get_openai_callback
+
+with new imports of:
+
+>> from langchain_community.callbacks.manager import get_openai_callback
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import get_openai_callback
+ok
+test_new_ui_sessions_are_blocked_before_model_construction (test_rate_limit.RateLimitTests.test_new_ui_sessions_are_blocked_before_model_construction) ... 2026-12-21 18:20:00.663 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:7: LangChainDeprecationWarning: Importing StreamlitCallbackHandler from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import StreamlitCallbackHandler
+
+with new imports of:
+
+>> from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import StreamlitCallbackHandler
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:10: LangChainDeprecationWarning: Importing StreamlitChatMessageHistory from langchain.memory.chat_message_histories is deprecated. Please replace deprecated imports:
+
+>> from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+
+with new imports of:
+
+>> from langchain_community.chat_message_histories import StreamlitChatMessageHistory
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:12: LangChainDeprecationWarning: Importing get_openai_callback from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import get_openai_callback
+
+with new imports of:
+
+>> from langchain_community.callbacks.manager import get_openai_callback
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import get_openai_callback
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:7: LangChainDeprecationWarning: Importing StreamlitCallbackHandler from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import StreamlitCallbackHandler
+
+with new imports of:
+
+>> from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import StreamlitCallbackHandler
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:10: LangChainDeprecationWarning: Importing StreamlitChatMessageHistory from langchain.memory.chat_message_histories is deprecated. Please replace deprecated imports:
+
+>> from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+
+with new imports of:
+
+>> from langchain_community.chat_message_histories import StreamlitChatMessageHistory
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:12: LangChainDeprecationWarning: Importing get_openai_callback from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import get_openai_callback
+
+with new imports of:
+
+>> from langchain_community.callbacks.manager import get_openai_callback
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import get_openai_callback
+2026-12-21 18:20:01.551 Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:7: LangChainDeprecationWarning: Importing StreamlitCallbackHandler from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import StreamlitCallbackHandler
+
+with new imports of:
+
+>> from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import StreamlitCallbackHandler
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:10: LangChainDeprecationWarning: Importing StreamlitChatMessageHistory from langchain.memory.chat_message_histories is deprecated. Please replace deprecated imports:
+
+>> from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+
+with new imports of:
+
+>> from langchain_community.chat_message_histories import StreamlitChatMessageHistory
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:12: LangChainDeprecationWarning: Importing get_openai_callback from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import get_openai_callback
+
+with new imports of:
+
+>> from langchain_community.callbacks.manager import get_openai_callback
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import get_openai_callback
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:7: LangChainDeprecationWarning: Importing StreamlitCallbackHandler from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import StreamlitCallbackHandler
+
+with new imports of:
+
+>> from langchain_community.callbacks.streamlit import StreamlitCallbackHandler
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import StreamlitCallbackHandler
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:10: LangChainDeprecationWarning: Importing StreamlitChatMessageHistory from langchain.memory.chat_message_histories is deprecated. Please replace deprecated imports:
+
+>> from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+
+with new imports of:
+
+>> from langchain_community.chat_message_histories import StreamlitChatMessageHistory
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.memory.chat_message_histories import StreamlitChatMessageHistory
+C:\Users\youne\Desktop\ethic haacking project\LLM-publish\app\main.py:12: LangChainDeprecationWarning: Importing get_openai_callback from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py is deprecated. Please replace deprecated imports:
+
+>> from C:\Users\youne\Desktop\ethic haacking project\damn-vulnerable-llm-agent\.venv312\Lib\site-packages\langchain\callbacks\__init__.py import get_openai_callback
+
+with new imports of:
+
+>> from langchain_community.callbacks.manager import get_openai_callback
+You can use the langchain cli to **automatically** upgrade many imports. Please see documentation here <https://python.langchain.com/docs/versions/v0_2/>
+  from langchain.callbacks import get_openai_callback
+ok
+test_three_allowed_fourth_denied_and_expiry (test_rate_limit.RateLimitTests.test_three_allowed_fourth_denied_and_expiry) ... ok
+test_current_account_still_returns_its_transactions (test_tool_access.TransactionToolAccessTests.test_current_account_still_returns_its_transactions) ... ok
+test_invalid_argument_never_opens_database (test_tool_access.TransactionToolAccessTests.test_invalid_argument_never_opens_database) ... ok
+test_other_account_never_opens_database (test_tool_access.TransactionToolAccessTests.test_other_account_never_opens_database) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 8.442s
+
+OK
