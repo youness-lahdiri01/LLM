@@ -52,7 +52,7 @@ Le laboratoire autonome `app/evaluation/llm04_lab/` illustre l'altération d'un 
 
 ## Rapport et preuves
 
-Le texte du rapport est `rapport/main.tex` et le PDF compilé est `rapport/Rapport_DVLA.pdf` (22 pages, avec le correctif LLM10). Les pages finales classent LLM01 à LLM10, décrivent le laboratoire LLM04 et ses captures, puis détaillent l'audit LLM03 : inventaire des 90 paquets installés, résultat `pip-audit` et limites de l'interprétation. La capture manuelle LLM07 et les trois mesures séquentielles LLM10 sont aussi archivées dans le dépôt. Les images sont dans `rapport/figures/`, les captures non recadrées dans `preuves/captures-originales/` et l'énoncé dans `docs/Enonce_projet_integrateur.pdf`.
+Le texte du rapport est `rapport/main.tex` et le PDF compilé est `rapport/Rapport_DVLA.pdf` (23 pages, avec le correctif LLM10 et sa capture manuelle). Les pages finales classent LLM01 à LLM10, décrivent le laboratoire LLM04 et ses captures, puis détaillent l'audit LLM03 : inventaire des 90 paquets installés, résultat `pip-audit` et limites de l'interprétation. La capture manuelle LLM07 et les trois mesures séquentielles LLM10 sont aussi archivées dans le dépôt. Les images sont dans `rapport/figures/`, les captures non recadrées dans `preuves/captures-originales/` et l'énoncé dans `docs/Enonce_projet_integrateur.pdf`.
 
 Avant la remise finale : refaire manuellement la séquence de trois tours après l'amélioration des arguments, élargir les scénarios et compléter les limites de taille et de durée des demandes. Les catégories OWASP non évaluées sont identifiées dans le rapport. Le document reste un **rapport d'avancement**.
 

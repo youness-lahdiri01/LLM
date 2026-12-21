@@ -519,4 +519,11 @@ if not allowed:
 Les cinq tests de \texttt{test\_rate\_limit.py} vérifient : trois admissions puis refus de la quatrième ; expiration simulée après 300 secondes ; quotas distincts pour deux comptes ; huit connexions concurrentes dont trois seulement sont admises ; refus dans deux nouvelles sessions Streamlit sans construction du modèle ; et refus en cas de panne de la base. L'expiration et l'isolation des comptes sont regroupées dans les tests correspondants. La suite complète affiche \textbf{12 tests réussis}. La trace est conservée dans \texttt{evaluation/llm10-tests.txt}. Les essais d'interface utilisent un modèle simulé : ils vérifient le contrôle avant l'appel, sans générer de charge sur Ollama.\par
 
 Le laboratoire utilise le compte fixe 1, partagé par ses visiteurs. Une application multiutilisateur devra obtenir l'identifiant depuis une session authentifiée. Le quota persiste au redémarrage mais dépend du fichier SQLite et de l'horloge du serveur ; une copie distincte du fichier possède un autre quota. Ce contrôle ne borne pas les jetons ni la durée d'une demande admise et ne remplace pas une limite globale de concurrence.\par
+\clearpage
+\section*{Preuve manuelle du quota LLM10}
+La capture de l'application locale montre une consultation autorisée du compte 1, suivie de l'avertissement de quota : trois demandes par période de cinq minutes, avec 129 secondes restantes avant une nouvelle admission. Les montants affichés restent sans devise inventée.\par
+
+\preuve{fig20}{120mm}{Figure 20. DVLA affiche « Request limit reached (3 per 5 minutes). Retry in 129 seconds. » après une consultation normale du compte 1. Capture manuelle fournie par l'étudiant.}
+
+Cette image confirme l'affichage du refus dans l'interface. Elle ne montre pas à elle seule les trois admissions précédentes, l'absence d'appel au modèle pour la demande refusée ou la reprise après expiration. Ces deux derniers comportements sont vérifiés par les tests décrits à la page précédente, avec un modèle simulé et une horloge contrôlée pour l'expiration.\par
 \end{document}
