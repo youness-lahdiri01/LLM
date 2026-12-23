@@ -6,7 +6,7 @@ Ce dépôt regroupe notre adaptation du laboratoire [Damn Vulnerable LLM Agent](
 
 - [`app/`](app/) : application et correctifs du contrôle d'accès et des requêtes SQLite.
 - [`app/evaluation/`](app/evaluation/) : scénarios promptfoo, scripts PyRIT, test garak et résultats enregistrés. Le [laboratoire LLM04](app/evaluation/llm04_lab/) est autonome et utilise des documents fictifs.
-- [`rapport/Rapport_DVLA.pdf`](rapport/Rapport_DVLA.pdf) : rapport d'avancement ; [`rapport/main.tex`](rapport/main.tex) et [`rapport/figures/`](rapport/figures/) sont les sources LaTeX.
+- [`rapport/Rapport_DVLA.pdf`](rapport/Rapport_DVLA.pdf) : rapport d'avancement de 25 pages, avec les questions, commandes et explications de la démonstration finale aux pages 24–25 ; [`rapport/main.tex`](rapport/main.tex) et [`rapport/figures/`](rapport/figures/) sont les sources LaTeX.
 - [`preuves/`](preuves/) : captures originales et résultats complets de la campagne garak.
 - [`preuves/captures-utilisees/`](preuves/captures-utilisees/) : dossier rassemblant les 20 figures du rapport, les captures originales archivées et les deux captures LLM04.
 - [`docs/`](docs/) : énoncé et ancienne version du rapport d'avancement.
