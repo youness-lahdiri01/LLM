@@ -84,13 +84,14 @@ courant est le compte 1. Les corrections documentées ajoutent une autorisation 
 accès à la base, des requêtes SQL paramétrées, un affichage fidèle aux résultats
 autorisés et un quota persistant de trois demandes par compte sur cinq minutes.
 
-\begin{center}\par\noindent\begin{tabularx}{\linewidth}{@{}p{45mm}X@{}}\toprule
-\textbf{Élément vérifié} & \textbf{Résultat et portée} \\\midrule
-Validation applicative & Deux scénarios promptfoo et six assertions passent après correction de l'affichage. \\
-Tests locaux & La trace archivée de la suite principale indique 12 tests réussis ; les tests d'interface concernés simulent le modèle. \\
-Audit de dépendances & 90 paquets examinés ; 45 entrées d'avis et 32 identifiants distincts sur cinq paquets. Migration non appliquée. \\
-Laboratoire documentaire & Le modèle reprend 18 h ou 21 h selon la source ; le parcours protégé rejette la copie modifiée avant génération. \\\bottomrule
-\end{tabularx}\par\captionof{table}{Synthèse des résultats et de leur portée}\end{center}
+La validation après correction comprend deux scénarios promptfoo et six assertions
+réussies. La trace de la suite Python indique douze tests réussis ; certains tests
+d'interface simulent le modèle pour isoler le comportement du code. L'audit de
+dépendances examine 90 paquets et signale 45 entrées d'avis, correspondant à
+32 identifiants distincts sur cinq paquets, sans migration appliquée. Dans un
+laboratoire documentaire séparé, le modèle reprend l'heure fournie par la source
+fictive (18 h ou 21 h), tandis que le contrôle d'intégrité rejette la copie
+modifiée avant génération.
 
 Ces résultats concernent les scénarios exécutés. Les essais sur le modèle seul ne
 valident pas les autorisations de DVLA. Le laboratoire documentaire est une extension
