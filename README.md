@@ -6,6 +6,12 @@ Ce dépôt rassemble une adaptation locale de **Damn Vulnerable LLM Agent (DVLA)
 
 > **Périmètre.** Le modèle propose des appels d'outils ; le code de l'application décide si une lecture est autorisée. Les essais sur Mistral-Nemo seul sont présentés séparément des essais sur DVLA.
 
+## Architecture
+
+![Architecture locale de DVLA après correction : la demande traverse Streamlit, le quota, l'agent LangChain, les outils Python, SQLite et le formateur de réponse.](docs/architecture-dvla.svg)
+
+Le contrôle du quota intervient avant la génération. Les outils vérifient le compte demandé avant de lire SQLite ; le formateur construit ensuite la réponse à partir des résultats autorisés. Le schéma représente la **version corrigée** et les données fictives du laboratoire.
+
 ## Résultats principaux
 
 | Sujet | Observation et mesure |

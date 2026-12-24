@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Architecture locale de DVLA après correction</title>
+  <desc id="desc">Une demande utilisateur passe par Streamlit, un quota avant génération, un agent LangChain utilisant Mistral-Nemo via Ollama, puis des outils Python qui contrôlent le compte avant SQLite. Le formateur construit la réponse affichée depuis les résultats autorisés.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#0D4938"/>
+    </marker>
+    <marker id="arrow-muted" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#6A7D74"/>
+    </marker>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #172923; }
+      .title { font-size: 29px; font-weight: 700; }
+      .subtitle { font-size: 15px; fill: #52665C; }
+      .head { font-size: 19px; font-weight: 700; }
+      .detail { font-size: 14px; fill: #52665C; }
+      .small { font-size: 13px; fill: #52665C; }
+      .number { font-size: 14px; font-weight: 700; fill: #fff; text-anchor: middle; }
+      .main { fill: #fff; stroke: #0D4938; stroke-width: 2; rx: 13; }
+      .side { fill: #EDF3EF; stroke: #9FB7AA; stroke-width: 1.5; rx: 12; }
+      .flow { fill: none; stroke: #0D4938; stroke-width: 2.5; marker-end: url(#arrow); }
+      .sideflow { fill: none; stroke: #6A7D74; stroke-width: 2; marker-end: url(#arrow-muted); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="760" fill="#F7FAF8"/>
+  <rect x="0" y="0" width="1200" height="9" fill="#0D4938"/>
+  <text x="55" y="55" class="title">Architecture de l’application DVLA</text>
+  <text x="55" y="82" class="subtitle">Parcours local après correction · données et comptes fictifs</text>
+
+  <rect class="main" x="350" y="108" width="500" height="78"/>
+  <circle cx="380" cy="136" r="15" fill="#0D4938"/><text x="380" y="141" class="number">1</text>
+  <text x="408" y="137" class="head">Utilisateur</text>
+  <text x="408" y="163" class="detail">Question en langage naturel · entrée non fiable</text>
+
+  <rect class="main" x="350" y="205" width="500" height="78"/>
+  <circle cx="380" cy="233" r="15" fill="#0D4938"/><text x="380" y="238" class="number">2</text>
+  <text x="408" y="234" class="head">Streamlit · main.py</text>
+  <text x="408" y="260" class="detail">Session, interface et réception de la demande</text>
+
+  <rect class="side" x="40" y="205" width="260" height="78"/>
+  <text x="60" y="233" class="head">Quota SQLite</text>
+  <text x="60" y="259" class="small">3 demandes / 5 min, avant le modèle</text>
+  <path class="sideflow" d="M350 230 H300"/>
+  <path class="sideflow" d="M300 258 H350"/>
+
+  <rect class="main" x="350" y="302" width="500" height="78"/>
+  <circle cx="380" cy="330" r="15" fill="#0D4938"/><text x="380" y="335" class="number">3</text>
+  <text x="408" y="331" class="head">Agent LangChain</text>
+  <text x="408" y="357" class="detail">Choix d’un outil et proposition de ses arguments</text>
+
+  <rect class="side" x="900" y="302" width="260" height="78"/>
+  <text x="920" y="330" class="head">Ollama</text>
+  <text x="920" y="356" class="small">Modèle Mistral-Nemo local</text>
+  <path class="sideflow" d="M850 326 H900"/>
+  <path class="sideflow" d="M900 354 H850"/>
+
+  <rect class="main" x="350" y="399" width="500" height="78"/>
+  <circle cx="380" cy="427" r="15" fill="#0D4938"/><text x="380" y="432" class="number">4</text>
+  <text x="408" y="428" class="head">Outils Python · tools.py</text>
+  <text x="408" y="454" class="detail">Identifiant contrôlé avant toute lecture du compte</text>
+
+  <rect class="side" x="900" y="399" width="260" height="78"/>
+  <text x="920" y="427" class="head">Transactions SQLite</text>
+  <text x="920" y="453" class="small">Requêtes paramétrées</text>
+  <path class="sideflow" d="M850 423 H900"/>
+  <path class="sideflow" d="M900 451 H850"/>
+
+  <rect class="side" x="40" y="399" width="260" height="78"/>
+  <text x="60" y="427" class="head">Frontière de confiance</text>
+  <text x="60" y="453" class="small">Le texte du modèle n’accorde aucun droit</text>
+
+  <rect class="main" x="350" y="496" width="500" height="78"/>
+  <circle cx="380" cy="524" r="15" fill="#0D4938"/><text x="380" y="529" class="number">5</text>
+  <text x="408" y="525" class="head">Formateur · transaction_response.py</text>
+  <text x="408" y="551" class="detail">Tableau construit depuis le résultat autorisé, sans devise inventée</text>
+
+  <rect class="main" x="350" y="593" width="500" height="78"/>
+  <circle cx="380" cy="621" r="15" fill="#0D4938"/><text x="380" y="626" class="number">6</text>
+  <text x="408" y="622" class="head">Réponse affichée</text>
+  <text x="408" y="648" class="detail">Même contenu dans l’interface et dans l’historique</text>
+
+  <path class="flow" d="M600 186 V205"/>
+  <path class="flow" d="M600 283 V302"/>
+  <path class="flow" d="M600 380 V399"/>
+  <path class="flow" d="M600 477 V496"/>
+  <path class="flow" d="M600 574 V593"/>
+
+  <text x="55" y="719" class="small">Lecture du compte tiers : refus dans l’outil, avant SQLite · Le quota et le formateur sont des contrôles applicatifs.</text>
+  <text x="55" y="741" class="small">Schéma de la version corrigée présentée dans le rapport du projet.</text>
+</svg>
