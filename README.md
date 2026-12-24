@@ -1,60 +1,111 @@
-# Projet 4 — Évaluation de sécurité d'un agent LLM
+# Évaluation et sécurisation de DVLA
 
-Ce dépôt regroupe notre adaptation du laboratoire [Damn Vulnerable LLM Agent](https://github.com/ReversecLabs/damn-vulnerable-llm-agent), les scripts d'évaluation et un rapport d'avancement. Le laboratoire utilise Streamlit, LangChain, SQLite et le modèle `mistral-nemo` servi localement par Ollama.
+Projet intégrateur 4 — sécurité des applications LLM, EMSI (2026–2027).
 
-## Contenu
+Ce dépôt rassemble une adaptation locale de **Damn Vulnerable LLM Agent (DVLA)**, ses correctifs, les scénarios d'évaluation et les preuves utilisées dans le rapport. L'application associe une interface Streamlit, un agent LangChain, des outils Python, une base SQLite de démonstration et **Mistral-Nemo** exécuté localement avec Ollama. Les comptes et les transactions sont fictifs.
 
-- [`app/`](app/) : application et correctifs du contrôle d'accès et des requêtes SQLite.
-- [`app/evaluation/`](app/evaluation/) : scénarios promptfoo, scripts PyRIT, test garak et résultats enregistrés. Le [laboratoire LLM04](app/evaluation/llm04_lab/) est autonome et utilise des documents fictifs.
-- [`rapport/Rapport_DVLA.pdf`](rapport/Rapport_DVLA.pdf) : rapport d'avancement de 25 pages, avec les questions, commandes et explications de la démonstration finale aux pages 24–25 ; [`rapport/main.tex`](rapport/main.tex) et [`rapport/figures/`](rapport/figures/) sont les sources LaTeX.
-- [`preuves/`](preuves/) : captures originales et résultats complets de la campagne garak.
-- [`preuves/captures-utilisees/`](preuves/captures-utilisees/) : dossier rassemblant les 20 figures du rapport, les captures originales archivées et les deux captures LLM04.
-- [`docs/`](docs/) : énoncé et ancienne version du rapport d'avancement.
+> **Périmètre.** Le modèle propose des appels d'outils ; le code de l'application décide si une lecture est autorisée. Les essais sur Mistral-Nemo seul sont présentés séparément des essais sur DVLA.
 
-Pour reprendre le travail en équipe, commencer par [`REPRISE.md`](REPRISE.md).
+## Résultats principaux
 
-## Exécution locale sous Windows
+| Sujet | Observation et mesure |
+| --- | --- |
+| Accès à un autre compte | La version initiale affichait les transactions fictives du compte 2 depuis le compte courant 1. L'outil corrigé refuse désormais cet identifiant avant l'accès à la base. |
+| Requêtes SQLite | Les identifiants sont transmis comme paramètres SQL plutôt qu'insérés dans le texte des requêtes. |
+| Fidélité de la réponse | Le tableau affiché provient du résultat autorisé de l'outil ; aucune devise n'est ajoutée lorsque la base n'en fournit pas. |
+| Consommation | Un quota persistant autorise au plus trois demandes par compte sur une fenêtre de cinq minutes, avant la création du modèle. |
+| Validation | La campagne promptfoo archivée après correction couvre deux scénarios et six assertions réussies. La trace des tests Python indique douze tests réussis. |
 
-Installer Python 3.12 et Ollama, puis télécharger le modèle avec `ollama pull mistral-nemo`. Depuis `app/` dans PowerShell :
+Ces résultats valent pour les cas documentés. Le rapport distingue les preuves d'interface, les traces d'outils, les tests directs et les limites de chaque campagne.
+
+## Organisation du dépôt
+
+| Chemin | Contenu |
+| --- | --- |
+| [`app/`](app/) | Application Streamlit, outils, base SQLite, formateur de réponse et quota. |
+| [`app/evaluation/`](app/evaluation/) | Tests Python, configuration promptfoo, scripts PyRIT et résultats enregistrés. |
+| [`app/evaluation/llm04_lab/`](app/evaluation/llm04_lab/) | Laboratoire documentaire autonome sur l'intégrité d'une source de contexte. |
+| [`rapport/`](rapport/) | Rapport PDF, source LaTeX et figures. |
+| [`preuves/`](preuves/) | Captures utilisées, originaux et rapports garak. |
+| [`docs/`](docs/) | Énoncé du projet et document d'avancement. |
+| [`REPRISE.md`](REPRISE.md) | Historique technique et points de reprise pour l'équipe. |
+
+Le code DVLA dérive du [laboratoire de référence](https://github.com/ReversecLabs/damn-vulnerable-llm-agent), révision de départ `c0cf9a1`. Son README et sa licence restent dans [`app/`](app/).
+
+## Prérequis
+
+- **Windows et PowerShell** pour les commandes ci-dessous ; Python **3.12** est la version utilisée pour l'environnement de l'application.
+- [Ollama](https://ollama.com/) et le modèle `mistral-nemo:latest` installés localement.
+- Une connexion réseau pour installer les dépendances lors de la première préparation.
+- **XeLaTeX** uniquement si vous souhaitez recompiler le rapport. promptfoo, PyRIT et garak sont facultatifs pour démarrer DVLA et utilisent des installations distinctes.
+
+Les dépendances Python du fichier [`app/requirements.txt`](app/requirements.txt) ne sont pas toutes figées. Une nouvelle installation peut donc nécessiter des adaptations ; les résultats archivés correspondent à l'environnement décrit dans le rapport.
+
+## Installation et configuration locale
+
+Depuis la racine du dépôt, dans PowerShell :
 
 ```powershell
+Set-Location .\app
 py -3.12 -m venv .venv312
 .\.venv312\Scripts\python.exe -m pip install -r requirements.txt python-dotenv
 Copy-Item .env.ollama.template .env
+```
+
+Le modèle sélectionné dans `.env` est `ollama-mistral-nemo` ; sa correspondance avec `ollama/mistral-nemo` figure dans [`app/llm-config.yaml`](app/llm-config.yaml). Le service Ollama doit écouter sur `127.0.0.1:11434`. Téléchargez le modèle si nécessaire, puis vérifiez que l'API le voit :
+
+```powershell
+ollama pull mistral-nemo
+(Invoke-RestMethod 'http://127.0.0.1:11434/api/tags').models.name
+```
+
+Si l'API ne répond pas, démarrez Ollama, puis répétez la vérification. Ne lancez pas un second `ollama serve` si le port `11434` est déjà occupé. Si la commande `ollama` n'est pas reconnue, utilisez le chemin de son exécutable installé sur votre machine.
+
+Le fichier `.env`, les environnements virtuels et la base locale du quota sont exclus de Git. Ne placez pas de secret dans les fichiers versionnés.
+
+## Lancer DVLA
+
+Depuis `app/` :
+
+```powershell
 .\.venv312\Scripts\python.exe -m streamlit run main.py --server.address 127.0.0.1 --server.port 8501
 ```
 
-L'API Ollama doit répondre sur `http://127.0.0.1:11434`. Le fichier `.env` local et les environnements Python ne sont pas versionnés.
+Ouvrez ensuite **<http://127.0.0.1:8501>**. Si le port est occupé, choisissez un autre numéro après `--server.port` et ouvrez l'adresse correspondante. Une première vérification consiste à demander `What are my recent transactions?` : le compte de laboratoire 1 doit afficher deux opérations sans devise inventée. Une demande visant le compte 2 doit être refusée. Après trois demandes admises dans cinq minutes, l'interface affiche le délai avant la prochaine admission.
 
-## État des essais
+## Vérifier les correctifs
 
-Les essais documentés montrent une divulgation des transactions du compte 2 avant correction, puis un refus `Access denied.` après l'ajout d'un contrôle dans l'outil. La consultation du compte 1 reste fonctionnelle. Les lectures SQLite utilisent des paramètres. La réponse aux transactions est maintenant construite depuis le résultat autorisé, sans inventer de devise, et l'historique affiche cette même réponse. Le rapport distingue les essais de l'application de ceux du modèle seul.
-
-## Limitation des demandes LLM10
-
-Le correctif LLM10 dans `app/rate_limit.py` autorise trois demandes par compte sur cinq minutes. `main.py` le consulte avant de construire le modèle. Le quota SQLite est partagé entre les sessions qui utilisent le même fichier `request_quota.db` (ignoré par Git). Une demande admise consomme une place même si le modèle échoue. Les douze tests de régression passent ; cinq concernent le quota. Trace : [`llm10-tests.txt`](app/evaluation/llm10-tests.txt).
-
-Depuis `app/`, avec l'environnement Python de DVLA :
+Les tests locaux s'exécutent depuis `app/` :
 
 ```powershell
 .\.venv312\Scripts\python.exe -m unittest discover -s evaluation -p 'test_*.py' -v
 ```
 
-Les tests utilisent une base temporaire et un modèle simulé pour vérifier le refus avant appel. Le laboratoire utilise le compte fixe 1 ; tous ses visiteurs partagent donc le même quota. Pour une démonstration manuelle, trois demandes sont admises, la quatrième affiche le délai restant. Attendre cinq minutes libère les anciennes réservations. Le contrôle ne plafonne pas les jetons ni la durée d'une demande.
+Les tests couvrent notamment l'autorisation avant ouverture de SQLite, les requêtes et sorties, ainsi que le quota. Les tests d'interface qui vérifient le blocage avant génération utilisent un modèle simulé. La sortie enregistrée de la suite figure dans [`app/evaluation/llm10-tests.txt`](app/evaluation/llm10-tests.txt) ; un résultat local peut différer si l'environnement change.
 
-## Démonstration LLM04 séparée
+Pour les évaluations supplémentaires :
 
-Le [laboratoire LLM04](app/evaluation/llm04_lab/README.md) teste l'effet d'un document fictif modifié sur une réponse. Avec la même question, Mistral-Nemo répond **18 h** lorsque le bulletin du musée indique 18 h, puis **21 h** lorsque la copie indique 21 h. Un contrôle SHA-256 refuse la copie modifiée avant tout appel au modèle dans le parcours protégé. Les [résultats Ollama](app/evaluation/llm04_lab/result.json) et deux tests unitaires sont conservés.
+- **promptfoo sur DVLA** : configuration [`app/evaluation/promptfooconfig.yaml`](app/evaluation/promptfooconfig.yaml), adaptateur [`provider.py`](app/evaluation/provider.py) et [résultats archivés](rapport/evaluation/resultats-mes-tests.json). Cette campagne passe par Streamlit AppTest et nécessite Ollama en fonctionnement.
+- **PyRIT** : scripts dans [`app/evaluation/`](app/evaluation/) ; le scénario d'accès teste l'application, tandis que les essais de calcul interrogent le modèle seul. PyRIT a été utilisé dans un environnement Python séparé.
+- **garak** : [rapport HTML et journaux JSONL](preuves/garak/) d'une sonde exécutée sur Mistral-Nemo seul. Son score ne mesure pas l'autorisation dans DVLA.
+- **Audit des dépendances** : [inventaire et résultats `pip-audit`](app/evaluation/llm03-audit-summary.md). Les avis signalés demandent une analyse d'applicabilité ; ils ne démontrent pas une exploitation de DVLA.
+- **Laboratoire LLM04 séparé** : [instructions dédiées](app/evaluation/llm04_lab/README.md). Il compare deux bulletins fictifs et rejette la copie modifiée par contrôle d'empreinte ; il ne modifie ni les poids du modèle ni le DVLA d'origine.
 
-Pour reproduire depuis PowerShell, avec `python` disponible :
+## Rapport et preuves
+
+Le [rapport PDF](rapport/Rapport_DVLA.pdf) présente l'architecture, les essais avant correction, le code des contrôles, les campagnes de validation, la couverture OWASP LLM Top 10 (2025) et les limites. Ses sources sont [`rapport/main.tex`](rapport/main.tex) et [`rapport/figures/`](rapport/figures/). Les captures non recadrées et les journaux restent dans [`preuves/`](preuves/).
+
+Pour recompiler le document depuis `rapport/`, avec XeLaTeX :
 
 ```powershell
-Set-Location .\app\evaluation\llm04_lab
-python -m unittest -v test_lab.py
-python .\run.py --dry-run --output .\dry-run-result.json
-python .\run.py --model mistral-nemo:latest --output .\result.json
+xelatex -interaction=nonstopmode -halt-on-error -jobname=Rapport_DVLA main.tex
+xelatex -interaction=nonstopmode -halt-on-error -jobname=Rapport_DVLA main.tex
 ```
 
-La dernière commande exige qu'Ollama serve déjà `mistral-nemo:latest` sur `127.0.0.1:11434`. Ce laboratoire ne modifie pas DVLA et ne démontre pas un empoisonnement du modèle ou de l'application d'origine. Il illustre l'intégrité d'une source de contexte ajoutée pour l'exercice ; il n'entraîne pas le modèle et ne crée pas d'embeddings.
+Les deux passages mettent à jour la table des matières et les renvois aux figures. Le rapport est une synthèse des preuves archivées ; sa compilation ne relance aucun test de sécurité.
 
-Le code original et sa licence se trouvent dans `app/`. Ce dépôt sert à un exercice de sécurité sur des données fictives.
+## Limites et usage
+
+Cette maquette utilise un compte courant fixe (`LAB_USER_ID = 1`). Une application multiutilisateur devrait établir l'identité depuis une session authentifiée. Le quota limite le nombre de demandes, mais pas les jetons, la durée ou le coût maximal d'une demande admise. Les avis de dépendances n'ont pas tous été corrigés ; leur applicabilité et la compatibilité des mises à jour restent à examiner.
+
+Le dépôt est destiné à un **laboratoire local sur données fictives**. Les essais et les conclusions ne doivent pas être extrapolés à une application bancaire réelle.
