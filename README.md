@@ -23,7 +23,6 @@ Le contrôle du quota intervient avant la génération. Les outils vérifient le
 | Validation | La campagne promptfoo archivée après correction couvre deux scénarios et six assertions réussies. La trace des tests Python indique douze tests réussis. |
 
 Ces résultats valent pour les cas documentés. Le rapport distingue les preuves d'interface, les traces d'outils, les tests directs et les limites de chaque campagne.
-<img width="672" height="323" alt="image" src="https://github.com/user-attachments/assets/cfe2452f-5602-4d9a-90c0-6b0f7335a03b" />
 
 ## Organisation du dépôt
 
