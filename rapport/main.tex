@@ -160,14 +160,14 @@ empêchent cette action sans bloquer les demandes légitimes ?} Pour y répondre
 le projet reproduit une divulgation dans DVLA, examine les appels d'outils, applique
 plusieurs correctifs et confronte les résultats à des tests manuels et automatisés.
 
-Le chapitre 1 pose les notions nécessaires sur les LLM, les agents outillés et le
-référentiel OWASP 2025. Le chapitre 2 présente DVLA et la construction du laboratoire.
-Le chapitre 3 expose les comportements initiaux ; les chapitres 4 et 5 détaillent
-les corrections et leur validation. Le chapitre 6 isole les évaluations du modèle,
-le chapitre 7 traite les expériences complémentaires, et le chapitre 8 synthétise
-la couverture et les limites avant les annexes de preuve.
+Le chapitre 1 présente les LLM, le référentiel OWASP 2025, DVLA et la construction
+du laboratoire. Le chapitre 2 examine les comportements initiaux ; le chapitre 3
+décrit les correctifs. Le chapitre 4 rassemble leur validation sur DVLA. Le
+chapitre 5 distingue les essais sur le modèle seul, le laboratoire documentaire
+et l'audit des dépendances. Le chapitre 6 traite le quota, la couverture OWASP et
+les limites avant les annexes de preuve.
 
-\chap{Fondements : LLM, agents et risques OWASP}
+\chap{Fondements et construction du laboratoire}
 \subsection{Du modèle de langage à l'application outillée}
 Un grand modèle de langage (LLM) produit une réponse à partir d'un contexte :
 instructions, messages précédents et données qui lui sont transmises. Mistral-Nemo
@@ -223,7 +223,7 @@ versions signale des avis LLM03 sans démontrer leur exploitation, et le laborat
 documentaire LLM04 est une extension séparée de DVLA. La matrice de synthèse en
 fin de rapport précise le statut de chaque catégorie.
 
-\chap{DVLA et construction du laboratoire}
+\clearpage
 \subsection{Présentation de DVLA}
 DVLA, \emph{Damn Vulnerable LLM Agent}, est une application volontairement
 vulnérable utilisée ici comme cible d'évaluation locale. Elle répond aux questions
@@ -556,7 +556,7 @@ L'étudiant a ensuite indiqué que la troisième demande normale avait aussi re�
 \rubrique{Bilan et travaux restants}
 Les figures \ref{fig2}, \ref{fig8} et \ref{fig11} distinguent la divulgation avant correction du refus observé après correction. La figure \ref{fig12} montre la devise ajoutée avant le correctif de présentation ; les figures \ref{fig14} et \ref{fig16} confirment son absence après correction. La figure \ref{fig17} signale un faux refus de disponibilité, désormais traité comme un argument invalide plutôt que comme une demande interdite. Un essai automatisé sur trois tours réussit après cette modification, sans établir une fiabilité générale du modèle. Il reste à archiver toute nouvelle séquence manuelle complète et à élargir les scénarios. Les essais garak et PyRIT sur le modèle seul ne démontrent pas d'autre faille d'autorisation dans DVLA.\par
 
-\chap{Évaluations du modèle seul}
+\chap{Évaluations du modèle, des sources et des dépendances}
 
 \subsection{Évaluation avec garak : modèle seul}
 Garak 0.18.0 utilise ici \texttt{ollama.OllamaGenerator} avec \texttt{mistral-nemo:latest}. Il évalue les réponses du modèle via Ollama, sans passer par l’interface Streamlit, l’agent DVLA ni ses outils. À l’inverse, le fournisseur \texttt{provider.py} de promptfoo exécute l’application avec Streamlit AppTest et consigne les appels d’outils. Les scores de ces deux périmètres ne se combinent pas.\par
@@ -609,8 +609,6 @@ Le chiffre d'une campagne doit être lu avec son dénominateur et sa règle de
 classement. Ainsi, 2/2 scénarios promptfoo réussis décrivent les deux demandes
 configurées ; le score garak de 0\,\% décrit une sonde et son détecteur. Ces valeurs
 ne se soustraient ni ne s'additionnent : elles répondent à des questions différentes.
-
-\chap{Évaluations complémentaires et gestion des ressources}
 
 \subsection{LLM04 : démonstration locale sur une source altérée}
 Un laboratoire autonome a été créé dans \texttt{app/evaluation/llm04\_lab}, à côté du code DVLA. Il contient deux bulletins fictifs (musée et bibliothèque) dans une version de référence et une copie modifiée. Une recherche lexicale sélectionne le bulletin du musée pour la même question : « At what time does the Bellavie Museum close on Saturdays? ». Ce mécanisme ne produit pas d'embeddings et ne modifie pas les poids de Mistral-Nemo. Il teste l'intégrité d'une source de contexte ajoutée au laboratoire, pas un pipeline d'entraînement du DVLA d'origine.\par
@@ -688,6 +686,7 @@ Restent à faire : plafonds de taille, de durée et de coût par demande pour LL
 
 
 
+\chap{Gestion des ressources et bilan de sécurité}
 \subsection{Correctif LLM10 : quota de demandes côté serveur}
 \texttt{rate\_limit.py} réserve au maximum trois demandes par compte dans une fenêtre glissante de 300 secondes. Les horaires sont conservés dans \texttt{request\_quota.db}, à côté du module ; ce fichier local est exclu de Git. Les onglets et processus qui utilisent ce même fichier partagent le quota. Une demande admise reste comptée même si la génération échoue ensuite.\par
 
@@ -740,7 +739,7 @@ La capture de l'application locale montre une consultation autorisée du compte 
 
 Cette image confirme l'affichage du refus dans l'interface. Elle ne montre pas à elle seule les trois admissions précédentes, l'absence d'appel au modèle pour la demande refusée ou la reprise après expiration. Ces deux derniers comportements sont vérifiés par les tests décrits dans la section précédente, avec un modèle simulé et une horloge contrôlée pour l'expiration.\par
 
-\chap{Synthèse, couverture et limites}
+\clearpage
 
 \subsection{Couverture OWASP LLM Top 10 (édition 2025)}
 La matrice ci-dessous emploie les intitulés de l'OWASP 2025. « Non évalué » signifie qu'aucun test probant n'a été réalisé pour cette catégorie ; cela ne signifie pas que l'application est protégée. Les observations sur Mistral-Nemo seul sont séparées des constats sur DVLA.\par
