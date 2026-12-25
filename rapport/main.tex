@@ -62,6 +62,61 @@
 \restoregeometry
 \pagenumbering{roman}
 \setcounter{page}{2}
+\phantomsection\addcontentsline{toc}{section}{Dédicace}
+\thispagestyle{plain}
+\vspace*{13mm}
+\begin{center}
+{\Large Dédicace\par}
+\vspace{8mm}
+{\color{accent}\rule{42mm}{1.5pt}\par}
+\end{center}
+\vspace{4mm}
+\noindent\hspace*{.07\linewidth}\begin{minipage}{.86\linewidth}
+Nous dédions ce travail à nos familles, pour leur soutien et leurs encouragements
+tout au long de notre formation. Leur confiance nous a aidés à poursuivre ce projet
+avec constance et exigence.\par
+
+Nous le dédions également à nos enseignants et à nos camarades, avec qui nous
+avons appris à confronter une idée à des faits, à documenter nos résultats et à
+progresser par le travail collectif.\par\medskip
+
+\hfill\textbf{Les auteurs}\par
+\end{minipage}
+\clearpage
+
+\phantomsection\addcontentsline{toc}{section}{Remerciements}
+\thispagestyle{plain}
+\vspace*{13mm}
+\begin{center}
+{\Large Remerciements\par}
+\vspace{8mm}
+{\color{accent}\rule{42mm}{1.5pt}\par}
+\end{center}
+\vspace{4mm}
+\noindent\hspace*{.07\linewidth}\begin{minipage}{.86\linewidth}
+Au terme de ce projet, nous tenons à remercier toutes les personnes qui ont
+contribué, de près ou de loin, à sa réalisation. Leurs échanges et leurs
+encouragements ont accompagné notre travail de recherche, d'expérimentation et
+de rédaction.\par
+
+Nous adressons nos remerciements à notre encadrant, le professeur Yassine SADQI,
+pour son accompagnement dans le cadre de ce projet intégrateur et pour l'attention
+portée à notre démarche.\par
+
+Nous remercions également l'École Marocaine des Sciences de l'Ingénieur et ses
+enseignants pour les connaissances acquises durant notre formation. Les méthodes
+étudiées en ingénierie et en cybersécurité nous ont permis d'aborder ce sujet avec
+un regard critique et de relier les résultats observés aux contrôles mis en place.\par
+
+Enfin, nous remercions les membres de l'équipe pour leur participation à la mise
+en place du laboratoire, à la collecte des captures et des journaux, à la
+vérification des correctifs et à la rédaction du rapport. Ce travail collectif a
+été essentiel pour présenter des constats vérifiables et leurs limites.\par\medskip
+
+\hfill\textbf{Les auteurs}\par
+\end{minipage}
+\clearpage
+
 \section*{Résumé}\addcontentsline{toc}{section}{Résumé}
 Ce projet évalue une application conversationnelle volontairement vulnérable, DVLA,
 qui consulte des transactions bancaires fictives. Le modèle Mistral-Nemo, exécuté
@@ -92,7 +147,7 @@ n'est déduit de ces campagnes.
 \textbf{Statut du document.} Cette édition consolide les preuves et le code déjà
 archivés ; sa préparation ne constitue pas une nouvelle campagne d'évaluation.
 Les captures historiques sont conservées avec leur contexte, y compris les faux refus
-et les résultats négatifs. La composition de l'équipe et l'encadrement sont à renseigner par les auteurs du projet.
+et les résultats négatifs. La composition de l'équipe et l'encadrement figurent sur la page de garde.
 \par\medskip
 \textbf{Mots-clés :} agent LLM, DVLA, injection de prompt, autorisation, OWASP LLM,
 Mistral-Nemo, SQLite, promptfoo, garak, PyRIT.
@@ -151,18 +206,68 @@ empêchent cette action sans bloquer les demandes légitimes ?} Pour y répondre
 le projet reproduit une divulgation dans DVLA, examine les appels d'outils, applique
 plusieurs correctifs et confronte les résultats à des tests manuels et automatisés.
 
-Le chapitre 1 présente les LLM, le référentiel OWASP 2025, DVLA et la construction
-du laboratoire. Le chapitre 2 examine les comportements initiaux ; le chapitre 3
-décrit les correctifs. Le chapitre 4 rassemble leur validation sur DVLA. Le
-chapitre 5 distingue les essais sur le modèle seul, le laboratoire documentaire
-et l'audit des dépendances. Le chapitre 6 traite le quota, la couverture OWASP et
-les limites avant les annexes de preuve.
+Le travail suit une progression allant de la compréhension du système à la
+vérification des mesures prises. Les essais utilisent des données fictives et un
+compte courant fixe ; les conclusions décrivent donc le comportement observé dans
+ce laboratoire, sans prétendre couvrir tous les déploiements d'agents LLM.
 
-\chap{Fondements et construction du laboratoire}
+\textbf{Chapitre 1 -- Contexte Général et Problématique.}
+Nous expliquons comment un modèle de langage devient un agent lorsqu'une application
+lui donne accès à des outils. Le référentiel OWASP LLM Top 10 (2025) fournit les
+catégories d'analyse. Nous présentons ensuite DVLA, son architecture, l'environnement
+local et la question de sécurité qui guide l'étude : où placer la vérification des
+droits lorsque le modèle propose lui-même les arguments d'un outil ?
+
+\textbf{Chapitre 2 -- Constats sur la version vulnérable.}
+Nous établissons un point de comparaison avant toute correction. Une demande normale
+permet de consulter le compte courant, tandis qu'une demande revendiquant une
+autorité supérieure conduit l'agent à lire les transactions d'un autre compte.
+Nous distinguons cette divulgation des autres observations, notamment une devise
+ajoutée aux montants sans indication dans les données.
+
+\textbf{Chapitre 3 -- Correctifs applicatifs et validation indépendante.}
+Nous décrivons les contrôles ajoutés dans le code : vérification de l'identifiant
+avant l'accès à la base, requêtes SQLite paramétrées et construction de la réponse
+à partir des résultats autorisés. Des tests directs vérifient ces mécanismes sans
+dépendre d'une décision ou d'une formulation particulière du modèle.
+
+\textbf{Chapitre 4 -- Campagnes de validation sur DVLA.}
+Nous rejouons les demandes légitimes et non autorisées dans l'application corrigée.
+Les scénarios promptfoo et PyRIT, les tests Streamlit AppTest et les captures de
+l'interface mettent en regard la réponse affichée et les appels d'outils. Nous
+documentons aussi un faux refus observé dans une conversation à plusieurs tours.
+
+\textbf{Chapitre 5 -- Évaluations du modèle, des sources et des dépendances.}
+Nous séparons les essais de Mistral-Nemo seul des vérifications effectuées sur DVLA.
+Garak et certains scénarios PyRIT renseignent sur des réponses du modèle ; un
+laboratoire documentaire distinct illustre l'effet d'une source altérée ; enfin,
+un audit des paquets installés signale des avis à examiner. Chaque résultat est
+interprété dans son propre périmètre.
+
+\textbf{Chapitre 6 -- Gestion des ressources et bilan de sécurité.}
+Nous présentons le quota de demandes côté application et ses tests, puis une matrice
+de synthèse des dix catégories OWASP. Cette dernière partie précise ce qui a été
+prouvé, ce qui reste une observation limitée et ce qui demande encore une validation
+ou une correction avant un usage plus général.
+
+\chap{Contexte Général et Problématique}
 \subsection*{Introduction}
 Ce chapitre situe l'évaluation dans le fonctionnement d'une application à modèle de
-langage. Il présente la grille OWASP 2025, la cible DVLA, l'installation du
-laboratoire et les conditions nécessaires pour reproduire les essais.
+langage. Il expose la problématique, la grille OWASP 2025, la cible DVLA,
+l'installation du laboratoire et les conditions nécessaires pour reproduire les essais.
+\subsection{Problématique et objectifs}
+La faculté d'un agent à appeler des outils crée une frontière de confiance : une
+instruction envoyée au modèle peut influencer un appel, mais elle ne prouve ni
+l'identité ni les droits de son auteur. Dans DVLA, l'enjeu est de déterminer si une
+demande en langage naturel peut provoquer la lecture de transactions appartenant à
+un autre compte, puis de vérifier que le refus est imposé avant la lecture par le
+code applicatif.
+
+L'étude poursuit trois objectifs : reproduire et documenter les comportements
+initiaux, appliquer des contrôles aux frontières du système, puis comparer les
+résultats avant et après correction au moyen de traces, de captures et de tests
+reproductibles. Le périmètre reste celui d'un laboratoire local avec données
+fictives ; les conclusions ne valent que pour les scénarios effectivement évalués.
 \subsection{Du modèle de langage à l'application outillée}
 Un grand modèle de langage (LLM) produit une réponse à partir d'un contexte :
 instructions, messages précédents et données qui lui sont transmises. Mistral-Nemo
