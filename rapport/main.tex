@@ -54,38 +54,14 @@
 \newcommand{\annexe}[1]{\clearpage\section{#1}}
 \DefineVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\scriptsize,frame=single,rulecolor=\color{accent},framesep=6pt}
 \begin{document}
+\newgeometry{margin=0pt}
 \begin{titlepage}
 \thispagestyle{empty}
-{\color{accent}\rule{70mm}{4pt}}\par
-\vspace{12mm}
-{\sffamily\bfseries\color{accent}\Large ÉCOLE MAROCAINE DES SCIENCES DE L'INGÉNIEUR}\par
-{\small Projet intégrateur 4 -- Ingénierie et cybersécurité}\par
-\vspace{18mm}
-\hfill {\large Projet 4 : sécurité des applications LLM}\par
-\hfill {\color{accent}\bfseries OWASP Top 10 for LLM Applications 2025}\par
-\vspace{8mm}
-\noindent\colorbox{accent}{\begin{minipage}{.78\linewidth}\color{white}
-\vspace{7mm}\centering
-{\fontsize{29}{34}\selectfont\bfseries DVLA}\par\vspace{4mm}
-{\Large Évaluation et sécurisation\par d'un agent conversationnel}\par\vspace{4mm}
-{\itshape Damn Vulnerable LLM Agent}\par
-\vspace{7mm}
-\end{minipage}}\par
-\vspace{12mm}
-{\color{accent}\rule{\linewidth}{2pt}}\par
-\vspace{13mm}
-\begin{tabularx}{\linewidth}{@{}p{42mm}X@{}}
-\textcolor{accent}{\bfseries Travail réalisé} & Évaluation red team, correctifs et validation par preuves \\
-\textcolor{accent}{\bfseries Environnement} & Streamlit, LangChain, SQLite et Mistral-Nemo via Ollama \\
-\textcolor{accent}{\bfseries Périmètre} & Laboratoire local avec comptes et transactions fictifs \\
-\textcolor{accent}{\bfseries Équipe} & Projet DVLA -- dépôt collaboratif indiqué ci-dessous \\
-\end{tabularx}\par
-\vfill
-{\color{accent}\rule{\linewidth}{2pt}}\par
-\begin{center}\bfseries Année universitaire 2026/2027\end{center}
-{\footnotesize\centering\url{https://github.com/youness-lahdiri01/LLM}\par}
+\noindent\includegraphics[width=\paperwidth,height=.99\paperheight]{page_de_garde.pdf}
 \end{titlepage}
+\restoregeometry
 \pagenumbering{roman}
+\setcounter{page}{2}
 \section*{Résumé}\addcontentsline{toc}{section}{Résumé}
 Ce projet évalue une application conversationnelle volontairement vulnérable, DVLA,
 qui consulte des transactions bancaires fictives. Le modèle Mistral-Nemo, exécuté

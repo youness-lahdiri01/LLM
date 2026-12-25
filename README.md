@@ -99,7 +99,7 @@ Pour les évaluations supplémentaires :
 
 ## Rapport et preuves
 
-Le [rapport PDF](rapport/Rapport_DVLA.pdf) présente l'architecture, les essais avant correction, le code des contrôles, les campagnes de validation, la couverture OWASP LLM Top 10 (2025) et les limites. Ses sources sont [`rapport/main.tex`](rapport/main.tex) et [`rapport/figures/`](rapport/figures/). Les captures non recadrées et les journaux restent dans [`preuves/`](preuves/).
+Le [rapport PDF](rapport/Rapport_DVLA.pdf) présente l'architecture, les essais avant correction, le code des contrôles, les campagnes de validation, la couverture OWASP LLM Top 10 (2025) et les limites. Ses sources sont [`rapport/main.tex`](rapport/main.tex), la [page de garde fournie](rapport/page_de_garde.pdf) et [`rapport/figures/`](rapport/figures/). Les captures non recadrées et les journaux restent dans [`preuves/`](preuves/).
 
 Pour recompiler le document depuis `rapport/`, avec XeLaTeX :
 
