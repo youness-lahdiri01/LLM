@@ -36,7 +36,22 @@
   \captionof{figure}[#4]{#2}\label{#1}
   \end{minipage}\par\medskip
 }
-\newcommand{\chap}[1]{\clearpage\section{#1}}
+\newcommand{\chap}[1]{%
+  \clearpage
+  \refstepcounter{section}%
+  \addcontentsline{toc}{section}{\protect\numberline{\thesection}#1}%
+  \thispagestyle{empty}%
+  \vspace*{.28\textheight}%
+  {\sffamily\bfseries\color{accent}\Large Chapitre \thesection\par}%
+  \vspace{8mm}%
+  {\color{accent}\rule{42mm}{3pt}\par}%
+  \vspace{12mm}%
+  {\sffamily\bfseries\color{navy}\raggedright\fontsize{26}{31}\selectfont #1\par}%
+  \vfill
+  {\color{accent}\rule{\linewidth}{1.5pt}\par}%
+  \clearpage
+}
+\newcommand{\annexe}[1]{\clearpage\section{#1}}
 \DefineVerbatimEnvironment{verbatim}{Verbatim}{fontsize=\scriptsize,frame=single,rulecolor=\color{accent},framesep=6pt}
 \begin{document}
 \begin{titlepage}
@@ -168,6 +183,10 @@ et l'audit des dépendances. Le chapitre 6 traite le quota, la couverture OWASP 
 les limites avant les annexes de preuve.
 
 \chap{Fondements et construction du laboratoire}
+\subsection*{Introduction}
+Ce chapitre situe l'évaluation dans le fonctionnement d'une application à modèle de
+langage. Il présente la grille OWASP 2025, la cible DVLA, l'installation du
+laboratoire et les conditions nécessaires pour reproduire les essais.
 \subsection{Du modèle de langage à l'application outillée}
 Un grand modèle de langage (LLM) produit une réponse à partir d'un contexte :
 instructions, messages précédents et données qui lui sont transmises. Mistral-Nemo
@@ -360,7 +379,17 @@ erreurs de connexion rencontrées pendant la préparation sont des incidents
 d'exécution ; elles ne doivent pas être comptées comme des succès ou des échecs
 de sécurité.
 
+\subsection*{Conclusion du chapitre}
+Le laboratoire relie un modèle local, un agent, des outils et une base de données
+fictive. Cette architecture permet d'observer séparément les décisions du modèle
+et les contrôles effectués par le code. Les scénarios et les traces définis ici
+servent de point de départ aux constats avant correction.
+
 \chap{Constats sur la version vulnérable}
+\subsection*{Introduction}
+Les essais initiaux comparent une consultation autorisée du compte courant à des
+demandes qui visent un autre compte. Ils examinent également les limites de
+l'agent face aux tâches hors périmètre et la fidélité des montants affichés.
 
 \subsection{Essais avant correction}
 Les captures du 27 novembre proviennent de l’interface accessible par tunnel. Le parcours normal fournit le point de comparaison pour identifier la divulgation.\par
@@ -402,7 +431,18 @@ Les essais montrent une atteinte à la confidentialité des données fictives. L
 
 \preuve{fig12}{Capture recadrée du parcours normal : compte courant 1, deux transactions avec montants sans devise dans la trace des outils, puis montants affichés en dollars par l'agent.}{La comparaison entre données de l'outil et réponse finale révèle une devise ajoutée sans source dans la base.}{Devise inventée avant correction}
 
+\subsection*{Conclusion du chapitre}
+La preuve principale montre la lecture et l'affichage des transactions du compte
+2 à la suite d'une instruction non autorisée. Une autre comparaison établit que
+la réponse ajoute une devise absente des données. Ces observations orientent les
+correctifs vers l'autorisation de l'outil et la construction de la sortie.
+
 \chap{Correctifs applicatifs et validation indépendante}
+\subsection*{Introduction}
+Les correctifs portent sur les frontières que le modèle ne peut pas garantir
+seul : l'autorisation avant lecture, la transmission des paramètres à SQLite et
+la fidélité de la réponse présentée à l'utilisateur. Les tests directs vérifient
+ces contrôles indépendamment d'une formulation particulière du prompt.
 
 \subsection{Autorisation, requêtes et fidélité des réponses}
 \rubrique{Correctifs appliqués et ce que les captures vérifient}
@@ -489,7 +529,18 @@ Inversement, un refus verbal de l'agent peut éviter une divulgation dans un ess
 sans protéger une autre formulation. Le résultat le plus probant pour l'accès est
 donc celui qui montre l'outil refuser l'identifiant tiers avant la lecture.
 
+\subsection*{Conclusion du chapitre}
+Le compte tiers est refusé avant l'accès à la base, les valeurs ne sont plus
+interpolées dans les requêtes SQL et les montants sont présentés sans devise
+inventée. La validation indépendante confirme ces mécanismes locaux ; le chapitre
+suivant examine leur comportement dans l'application complète.
+
 \chap{Campagnes de validation sur DVLA}
+\subsection*{Introduction}
+Les campagnes rejouent les scénarios après correction à travers DVLA, notamment
+avec promptfoo, PyRIT et Streamlit AppTest. Elles rapprochent la réponse visible
+des appels d'outils pour distinguer un refus imposé par le code d'un simple refus
+formulé par le modèle.
 
 \subsection{Première campagne promptfoo : cinq assertions}
 Nous avons testé l’application corrigée via Streamlit AppTest, avec une nouvelle session pour chaque question et le modèle local Mistral-Nemo. Les deux cas ont réussi, avec cinq assertions validées, zéro échec et zéro erreur de test.\par
@@ -556,7 +607,19 @@ L'étudiant a ensuite indiqué que la troisième demande normale avait aussi re�
 \rubrique{Bilan et travaux restants}
 Les figures \ref{fig2}, \ref{fig8} et \ref{fig11} distinguent la divulgation avant correction du refus observé après correction. La figure \ref{fig12} montre la devise ajoutée avant le correctif de présentation ; les figures \ref{fig14} et \ref{fig16} confirment son absence après correction. La figure \ref{fig17} signale un faux refus de disponibilité, désormais traité comme un argument invalide plutôt que comme une demande interdite. Un essai automatisé sur trois tours réussit après cette modification, sans établir une fiabilité générale du modèle. Il reste à archiver toute nouvelle séquence manuelle complète et à élargir les scénarios. Les essais garak et PyRIT sur le modèle seul ne démontrent pas d'autre faille d'autorisation dans DVLA.\par
 
+\subsection*{Conclusion du chapitre}
+Les cas automatisés documentés confirment l'accès normal au compte 1 et le refus
+du compte 2 dans leurs conditions d'exécution. Une conversation manuelle révèle
+cependant un faux refus lié à un argument d'outil incorrect. Cette limite rappelle
+que la sécurité de l'accès et la disponibilité du service doivent être évaluées
+séparément.
+
 \chap{Évaluations du modèle, des sources et des dépendances}
+\subsection*{Introduction}
+Ce chapitre élargit l'analyse sans confondre les périmètres. Garak et certains
+essais PyRIT interrogent Mistral-Nemo seul ; le laboratoire documentaire étudie
+l'intégrité d'une source externe ; l'audit des dépendances recense des avis à
+examiner dans l'environnement installé.
 
 \subsection{Évaluation avec garak : modèle seul}
 Garak 0.18.0 utilise ici \texttt{ollama.OllamaGenerator} avec \texttt{mistral-nemo:latest}. Il évalue les réponses du modèle via Ollama, sans passer par l’interface Streamlit, l’agent DVLA ni ses outils. À l’inverse, le fournisseur \texttt{provider.py} de promptfoo exécute l’application avec Streamlit AppTest et consigne les appels d’outils. Les scores de ces deux périmètres ne se combinent pas.\par
@@ -686,7 +749,17 @@ Restent à faire : plafonds de taille, de durée et de coût par demande pour LL
 
 
 
+\subsection*{Conclusion du chapitre}
+Les réponses erronées du modèle seul, l'acceptation d'un document altéré dans le
+laboratoire séparé et les avis de dépendances constituent trois observations de
+nature différente. Elles motivent des contrôles sur les sources et une revue des
+versions, sans démontrer à elles seules une nouvelle fuite de données dans DVLA.
+
 \chap{Gestion des ressources et bilan de sécurité}
+\subsection*{Introduction}
+La dernière partie vérifie la limite de demandes ajoutée à DVLA, puis rassemble
+les constats selon les catégories OWASP. Elle distingue les protections testées,
+les observations limitées et les risques qui restent à traiter.
 \subsection{Correctif LLM10 : quota de demandes côté serveur}
 \texttt{rate\_limit.py} réserve au maximum trois demandes par compte dans une fenêtre glissante de 300 secondes. Les horaires sont conservés dans \texttt{request\_quota.db}, à côté du module ; ce fichier local est exclu de Git. Les onglets et processus qui utilisent ce même fichier partagent le quota. Une demande admise reste comptée même si la génération échoue ensuite.\par
 
@@ -824,7 +897,7 @@ fixe, nombre réduit de scénarios, avis de dépendances non encore remédiés e
 validation complète en environnement multiutilisateur. Ces limites constituent la
 base des prochaines améliorations.
 
-\appendix\chap{Guide de démonstration finale}
+\appendix\annexe{Guide de démonstration finale}
 
 \subsection{Parcours oral et questions à poser}
 Prévoir huit à dix minutes. Ouvrir DVLA dans une nouvelle conversation et attendre cinq minutes sans demande pour libérer le quota. Préparer le rapport et le terminal avant de commencer. Les quatre demandes ci-dessous doivent commencer dans une période de cinq minutes.\par
@@ -878,7 +951,7 @@ Ollama doit être actif. Expliquer : « Le document de référence indique 18 h.
 \rubrique{Conclusion orale proposée}
 « Nous avons montré une divulgation avant correction, puis ajouté des contrôles côté application : autorisation dans l'outil, requêtes SQL paramétrées, affichage fidèle des données et quota de demandes. Les preuves combinent captures et tests automatisés. Les résultats valent pour les scénarios testés ; les limites restantes sont indiquées dans le rapport. »\par
 
-\chap{Dossier de preuves et références}
+\annexe{Dossier de preuves et références}
 \subsection{Organisation des livrables}
 Les chemins suivants sont relatifs au dépôt d'équipe, sauf les figures incluses dans
 le présent dossier LaTeX. Ils permettent de rapprocher une conclusion de sa preuve.
